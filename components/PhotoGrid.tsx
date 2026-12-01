@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import { type Photo } from "@/content/portfolio.config";
 import Lightbox from "./Lightbox";
+import FadeImage from "./FadeImage";
 
 interface PhotoGridProps {
   photos: Photo[];
@@ -63,7 +63,7 @@ function buildRows(photos: Photo[]): Photo[][] {
   return rows;
 }
 
-/** Widest the grid gets: ShootPageClient caps at 1200px with 40px side padding. */
+/** Widest the grid gets: .page caps at 1200px with 40px side padding. */
 const GRID_MAX = 1120;
 
 /** `sizes` hint for a photo taking `share` (0–1) of the grid width on desktop. */
@@ -76,16 +76,15 @@ interface GridPhotoProps {
   photo: Photo;
   index: number;
   sizes: string;
-  className: string;
   style?: CSSProperties;
   onOpen: (index: number) => void;
 }
 
-function GridPhoto({ photo, index, sizes, className, style, onOpen }: GridPhotoProps) {
+function GridPhoto({ photo, index, sizes, style, onOpen }: GridPhotoProps) {
   const label = photo.caption || `Photo ${index + 1}`;
   return (
     <div
-      className={className}
+      className="photo-cell"
       style={style}
       role="button"
       tabIndex={0}
@@ -98,7 +97,7 @@ function GridPhoto({ photo, index, sizes, className, style, onOpen }: GridPhotoP
         }
       }}
     >
-      <Image
+      <FadeImage
         src={photo.src}
         alt={label}
         width={photo.width}
@@ -106,7 +105,6 @@ function GridPhoto({ photo, index, sizes, className, style, onOpen }: GridPhotoP
         sizes={sizes}
         quality={85}
         loading={index < 6 ? "eager" : "lazy"}
-        style={{ width: "100%", height: "auto", display: "block" }}
       />
     </div>
   );
@@ -127,15 +125,13 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
   if (photos.every((p) => p.aspect === "4:3")) {
     return (
       <>
-        <div className="photo-grid-uniform" style={{ padding: "0.5rem 0 3rem" }}>
+        <div className="photo-grid-uniform">
           {photos.map((photo, index) => (
             <GridPhoto
               key={photo.src}
               photo={photo}
               index={index}
               sizes={sizesFor(0.5, 479)}
-              className="photo-grid-item"
-              style={{ animationDelay: `${Math.min(index * 0.04, 0.4)}s` }}
               onOpen={setLightboxIndex}
             />
           ))}
@@ -155,7 +151,7 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
 
   return (
     <>
-      <div style={{ padding: "0.5rem 0 3rem", display: "flex", flexDirection: "column" }}>
+      <div className="photo-grid">
         {rows.map((row, rowIdx) => {
           const rowRatio = row.reduce((sum, { photo }) => sum + photo.ratio, 0);
           return (
@@ -166,7 +162,6 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
                   photo={photo}
                   index={index}
                   sizes={sizesFor(photo.ratio / rowRatio, 599)}
-                  className="photo-cell"
                   // Width share = aspect ratio, so every photo in a row is the same height
                   style={{ "--ratio": photo.ratio } as CSSProperties}
                   onOpen={setLightboxIndex}

@@ -1,10 +1,7 @@
-import { siteConfig } from "@/content/portfolio.config";
-import GroupPageContent from "@/components/GroupPageContent";
+import GroupPage from "@/components/GroupPage";
 
-export const metadata = {
-  title: `Digital — ${siteConfig.name}`,
-};
+export const metadata = { title: "Digital" };
 
 export default function DigitalPage() {
-  return <GroupPageContent groupId="digital" />;
+  return <GroupPage groupId="digital" />;
 }

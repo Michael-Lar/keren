@@ -1,35 +1,59 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { siteConfig } from "@/content/portfolio.config";
-import { Z } from "@/lib/constants";
+import { siteConfig, getGroupForShoot } from "@/content/portfolio.config";
+import { EASE_OUT, Z } from "@/lib/constants";
+
+const NAV_LINKS = [
+  { href: "/analog", label: "Analog" },
+  { href: "/digital", label: "Digital" },
+  { href: "/bio", label: "Bio" },
+];
+
+/** Which top-level section the current URL belongs to (shoot pages count as their group). */
+function activeSection(pathname: string): string | null {
+  const shoot = pathname.match(/^\/shoot\/([^/]+)/);
+  if (shoot) {
+    const group = getGroupForShoot(shoot[1]);
+    return group ? `/${group.id}` : null;
+  }
+  return NAV_LINKS.find((l) => pathname.startsWith(l.href))?.href ?? null;
+}
 
 /**
- * Nav — Fixed transparent navigation on every page.
- *
- * Left: Name → links home
- * Right: ANALOG · DIGITAL · BIO
- * Mobile: hamburger → full-screen overlay
+ * Nav — fixed, transparent, on every page.
+ * Left: name (links home). Right: section links, current one underlined.
+ * Mobile: hamburger → full-screen overlay.
  */
 export default function Nav() {
+  const pathname = usePathname();
+  const active = activeSection(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navLinks = [
-    { href: "/analog", label: "ANALOG" },
-    { href: "/digital", label: "DIGITAL" },
-    { href: "/bio", label: "BIO" },
-  ];
+  // While the mobile menu is open: lock page scroll, close on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const close = () => setMenuOpen(false);
+  const textShadow = "0 1px 6px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.5)";
 
   return (
     <>
       <nav
         style={{
           position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
+          inset: "0 0 auto 0",
           zIndex: Z.nav,
           background:
             "linear-gradient(to bottom, rgba(17,17,17,0.6) 0%, rgba(17,17,17,0.25) 70%, transparent 100%)",
@@ -38,117 +62,95 @@ export default function Nav() {
       >
         <Link
           href="/"
-          className="tracking-[0.14em] uppercase text-[var(--white)] opacity-90 hover:opacity-100 transition-opacity duration-200"
+          onClick={close}
+          className="uppercase opacity-90 transition-opacity duration-200 hover:opacity-100"
           style={{
-            fontFamily: "var(--font-cormorant), Georgia, serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(16px, 1.8vw, 20px)",
-            fontWeight: 400,
-            textShadow: "0 1px 6px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.5)",
+            letterSpacing: "0.14em",
+            textShadow,
           }}
-          onClick={() => setMenuOpen(false)}
         >
           {siteConfig.name}
         </Link>
 
-        {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[11px] tracking-[0.22em] uppercase text-[var(--white)] opacity-80 hover:opacity-100 transition-opacity duration-200"
-              style={{
-                fontFamily: "var(--font-dm-mono), monospace",
-                textShadow: "0 1px 6px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.5)",
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Desktop links */}
+        <div className="hidden items-center gap-7 md:flex">
+          {NAV_LINKS.map((link) => {
+            const isActive = active === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`label transition-opacity duration-200 hover:opacity-100 ${
+                  isActive ? "opacity-100 underline decoration-1 underline-offset-[6px]" : "opacity-75"
+                }`}
+                style={{ color: "var(--white)", letterSpacing: "0.22em", textShadow }}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col gap-[5px] p-1"
-          onClick={() => setMenuOpen(!menuOpen)}
+          className="flex flex-col gap-[5px] p-1 md:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
-          <motion.span
-            animate={menuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.25 }}
-            className="block w-5 h-px bg-[var(--white)]"
-          />
-          <motion.span
-            animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.15 }}
-            className="block w-5 h-px bg-[var(--white)]"
-          />
-          <motion.span
-            animate={
-              menuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }
-            }
-            transition={{ duration: 0.25 }}
-            className="block w-5 h-px bg-[var(--white)]"
-          />
+          {[
+            { rotate: 45, y: 6 },
+            { opacity: 0 },
+            { rotate: -45, y: -6 },
+          ].map((openState, i) => (
+            <motion.span
+              key={i}
+              animate={menuOpen ? openState : { rotate: 0, y: 0, opacity: 1 }}
+              transition={{ duration: 0.25, ease: EASE_OUT }}
+              className="block h-px w-5"
+              style={{ backgroundColor: "var(--white)" }}
+            />
+          ))}
         </button>
       </nav>
 
-      {/* Mobile overlay */}
+      {/* Mobile overlay — sits under the nav bar, so the hamburger doubles as the close button */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 flex flex-col"
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+            className="fixed inset-0 flex flex-col items-center justify-center gap-10"
             style={{ zIndex: Z.navOverlay, backgroundColor: "var(--black)" }}
           >
-            <div className="flex justify-between items-start px-6 py-5">
-              <Link
-                href="/"
-                className="tracking-[0.14em] uppercase text-[var(--white)] opacity-90"
-                style={{
-                  fontFamily: "var(--font-cormorant), Georgia, serif",
-                  fontSize: "18px",
-                  fontWeight: 400,
-                }}
-                onClick={() => setMenuOpen(false)}
+            {NAV_LINKS.map((link, i) => (
+              <motion.div
+                key={link.href}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 + i * 0.06, duration: 0.5, ease: EASE_OUT }}
               >
-                {siteConfig.name}
-              </Link>
-              <button
-                onClick={() => setMenuOpen(false)}
-                className="text-[var(--silver)] text-2xl leading-none"
-                aria-label="Close menu"
-              >
-                ×
-              </button>
-            </div>
-
-            <div className="flex-1 flex flex-col items-center justify-center gap-10">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.07, duration: 0.4 }}
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  aria-current={active === link.href ? "page" : undefined}
+                  className="text-5xl transition-colors duration-200"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontWeight: 300,
+                    letterSpacing: "0.05em",
+                    color: active === link.href ? "var(--white)" : "var(--silver)",
+                  }}
                 >
-                  <Link
-                    href={link.href}
-                    className="text-5xl text-[var(--white)] hover:text-[var(--paper)] transition-colors duration-200"
-                    style={{
-                      fontFamily: "var(--font-cormorant), Georgia, serif",
-                      fontWeight: 300,
-                      letterSpacing: "0.05em",
-                    }}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
+                  {link.label}
+                </Link>
+              </motion.div>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>

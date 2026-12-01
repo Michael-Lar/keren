@@ -3,14 +3,12 @@ import { Cormorant_Garamond, DM_Mono, Lora } from "next/font/google";
 import "@/styles/globals.css";
 import Nav from "@/components/Nav";
 import GrainOverlay from "@/components/GrainOverlay";
+import MotionProvider from "@/components/MotionProvider";
 import { siteConfig } from "@/content/portfolio.config";
-
-// ─── Font Loading ─────────────────────────────────────────────
-// All fonts via next/font/google for automatic optimization.
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
+  weight: ["300", "400"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -18,39 +16,33 @@ const cormorant = Cormorant_Garamond({
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal"],
+  weight: ["400"],
   variable: "--font-dm-mono",
   display: "swap",
 });
 
 const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+  weight: ["400"],
+  style: ["normal"],
   variable: "--font-lora",
   display: "swap",
 });
 
-// ─── Metadata ────────────────────────────────────────────────
+const siteTitle = `${siteConfig.name} — ${siteConfig.tagline}`;
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  // Pages set just their own name ("Analog"); the template adds the site name.
+  title: { default: siteTitle, template: `%s — ${siteConfig.name}` },
   description: siteConfig.bio.paragraphs[0],
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: siteTitle,
     description: siteConfig.bio.paragraphs[0],
     images: [siteConfig.heroImages[0]],
   },
 };
 
-// ─── Root Layout ─────────────────────────────────────────────
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
@@ -59,14 +51,15 @@ export default function RootLayout({
       className={`${cormorant.variable} ${dmMono.variable} ${lora.variable}`}
     >
       <body>
-        {/* Film grain — fixed overlay on every page, below lightbox z-index */}
-        <GrainOverlay />
-
-        {/* Fixed navigation — present on every page */}
-        <Nav />
-
-        {/* Page content */}
-        <div className="page-wrapper">{children}</div>
+        {/* Without JavaScript, images can't report "loaded" — show them anyway */}
+        <noscript>
+          <style>{`.fade-image { opacity: 1 !important; }`}</style>
+        </noscript>
+        <MotionProvider>
+          <GrainOverlay />
+          <Nav />
+          <div className="page-wrapper">{children}</div>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -102,8 +102,6 @@ export const siteConfig = {
     "/photos/analog/places/03.jpg",
   ],
 
-  heroVideo: null as string | null,
-
   /**
    * ============================================================
    * GROUPS — Analog / Digital. Each group contains shoots (galleries).

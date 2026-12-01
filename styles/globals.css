@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 /* ============================================================
-   DESIGN TOKENS — CSS Custom Properties
+   TOKENS
+   Motion values mirror lib/constants.ts (used by Framer Motion).
    ============================================================ */
 
 :root {
   /* Colors */
   --black: #111111;
-  --deep: #181818;
   --charcoal: #222222;
   --mid: #3a3a3a;
   --muted: #5c5c5c;
@@ -19,15 +19,29 @@
   --white: #f5f1eb;
   --accent: #9b7b3f;
 
-  /* Z-index layers */
-  --z-nav: 1000;
-  --z-nav-overlay: 999;
-  --z-grain: 9998;
-  --z-lightbox: 9999;
+  /* Type */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-body: var(--font-lora), Georgia, serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.6s;
+
+  /* Layout */
+  --gutter: 24px;
+  --tile-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
 }
 
 /* ============================================================
-   BASE RESETS
+   BASE
    ============================================================ */
 
 *,
@@ -50,11 +64,22 @@ body {
   overflow-x: hidden;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-/* ============================================================
-   SCROLLBAR — ultra-thin, minimal
-   ============================================================ */
+img {
+  display: block;
+  max-width: 100%;
+}
 
+::selection {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* Ultra-thin scrollbar */
 ::-webkit-scrollbar {
   width: 2px;
 }
@@ -66,62 +91,114 @@ body {
   border-radius: 1px;
 }
 
-/* ============================================================
-   SELECTION
-   ============================================================ */
-
-::selection {
-  background: var(--accent);
-  color: var(--white);
+:focus-visible {
+  outline: 1px solid var(--white);
+  outline-offset: 3px;
 }
 
 /* ============================================================
-   LINKS — no default underline
-   ============================================================ */
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* ============================================================
-   IMAGES — prevent drag, full display
-   ============================================================ */
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-/* ============================================================
-   UTILITY CLASSES
-   ============================================================ */
-
-.font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
-}
-
-.font-mono {
-  font-family: var(--font-dm-mono), monospace;
-}
-
-.font-body {
-  font-family: var(--font-lora), Georgia, serif;
-}
-
-/* ============================================================
-   PAGE TRANSITION WRAPPER
+   PAGE SHELL
    ============================================================ */
 
 .page-wrapper {
   min-height: 100vh;
 }
 
-/* Group pages (/analog, /digital) — square tiles, 2 per row */
+/* Every page fades in on navigation (app/template.tsx remounts per route) */
+.page-enter {
+  animation: fade-in var(--dur) var(--ease-out) both;
+}
+
+/* Shared content column: same width and left edge on every page */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6.5rem var(--gutter) 5rem;
+}
+
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--white);
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header .label {
+  display: block;
+  margin-top: 0.85rem;
+}
+
+/* Small mono caps: back links, counts, counters */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* Muted link that brightens on hover */
+.link {
+  color: var(--silver);
+  transition: color var(--dur-fast) ease;
+}
+.link:hover {
+  color: var(--white);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.back-link span {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.back-link:hover span {
+  transform: translateX(-3px);
+}
+
+/* ============================================================
+   IMAGES — fade in once loaded (components/FadeImage.tsx)
+   ============================================================ */
+
+.fade-image {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+.fade-image.is-loaded {
+  opacity: 1;
+}
+
+/* ============================================================
+   GROUP PAGES (/analog, /digital) — square tiles, 2 per row
+   ============================================================ */
+
 .group-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  gap: var(--tile-gap);
 }
 
 @media (min-width: 768px) {
@@ -130,12 +207,70 @@ img {
   }
 }
 
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--charcoal);
+  animation: rise-in 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+
+.tile .fade-image {
+  object-fit: cover;
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+
+.tile:hover .fade-image {
+  transform: scale(1.04);
+}
+
+/* Bottom gradient so the title stays legible on bright photos */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 17, 17, 0.85) 0%,
+    rgba(17, 17, 17, 0.3) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.tile-title {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(1.2rem, 2.5vw, 2rem);
+  left: clamp(1.2rem, 2.5vw, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--white);
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.95),
+    0 0 40px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
 /* ============================================================
    PHOTO GRID — shoot page (components/PhotoGrid.tsx)
-   Mixed shoots: row-packing. Each cell's flex-grow is its aspect
-   ratio (--ratio), so photos in a row share one height. No cropping,
-   no gaps. Phones: rows stack and every photo is full width.
+   Row-packing: each cell's flex-grow is its aspect ratio (--ratio),
+   so photos in a row share one height. No cropping, no gaps.
+   Phones: rows stack and every photo is full width.
    ============================================================ */
+
+.photo-grid {
+  display: flex;
+  flex-direction: column;
+}
 
 .photo-row {
   display: flex;
@@ -148,6 +283,7 @@ img {
   flex: var(--ratio, 1) 1 0%;
   min-width: 0;
   cursor: pointer;
+  background-color: var(--charcoal);
 }
 
 @media (max-width: 599px) {
@@ -160,11 +296,10 @@ img {
   }
 }
 
-/* Uniform: 2-col, all same aspect ratio (e.g. all landscape concert photos) */
+/* All-landscape shoots: simple 2-column grid */
 .photo-grid-uniform {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0;
   align-items: start;
 }
 
@@ -174,39 +309,73 @@ img {
   }
 }
 
-.photo-grid-item {
-  cursor: pointer;
-  animation: gridFadeIn 0.5s ease-out both;
+.photo-cell .fade-image {
+  width: 100%;
+  height: auto;
+  transition:
+    opacity 0.8s var(--ease-out),
+    filter var(--dur-fast) ease;
 }
 
-@keyframes gridFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Subtle hover cue: the photo under the cursor brightens slightly */
+@media (hover: hover) {
+  .photo-cell:hover .fade-image.is-loaded {
+    filter: brightness(1.06);
   }
 }
 
-/* Keyboard focus ring for grid photos (mouse clicks don't show it) */
-.photo-cell:focus-visible,
-.photo-grid-item:focus-visible {
+.photo-cell:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: -2px;
 }
 
 /* ============================================================
-   THUMBNAIL STRIP — lightbox bottom strip, hide scrollbar
+   LIGHTBOX (components/Lightbox.tsx)
    ============================================================ */
 
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--silver);
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--dur-fast) ease;
+}
+.icon-btn:hover {
+  color: var(--white);
+}
+
+.thumb {
+  flex-shrink: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: var(--charcoal);
+  cursor: pointer;
+  opacity: 0.4;
+  scroll-snap-align: center;
+  transition:
+    opacity var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+.thumb:hover {
+  opacity: 0.7;
+}
+.thumb[aria-current="true"] {
+  opacity: 1;
+  border-color: var(--white);
+}
+
+.thumbnail-strip-scroll {
+  scrollbar-width: none;
+}
 .thumbnail-strip-scroll::-webkit-scrollbar {
   display: none;
 }
 
 /* ============================================================
-   BIO PAGE — two-column responsive layout
+   BIO PAGE
    ============================================================ */
 
 .bio-grid {
@@ -220,5 +389,86 @@ img {
   .bio-grid {
     grid-template-columns: 2fr 3fr;
     gap: 4rem;
+  }
+}
+
+.bio-portrait {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: var(--charcoal);
+}
+
+.bio-portrait .fade-image {
+  object-fit: cover;
+}
+
+.bio-title {
+  margin-bottom: 2rem;
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--light);
+}
+
+.rule {
+  border: 0;
+  height: 1px;
+  background-color: var(--mid);
+  margin: 2.5rem 0;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — honor the OS setting everywhere
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

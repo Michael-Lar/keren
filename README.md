@@ -21,8 +21,9 @@ npm run lint       # ESLint
 
 - `content/portfolio.config.ts`: all content (name, bio, contact, hero images, groups → shoots → photos). Most edits happen here.
 - `content/photo-meta.json`: generated width/height for every photo. Don't edit by hand.
-- `components/`: `PhotoGrid` (row-packing grid), `Lightbox`, `Hero`, `Nav`, `GroupPageContent` + `SquareTile` (Analog/Digital pages).
-- `styles/globals.css`: color tokens (`--black`, `--white`, …) and layout classes.
+- `components/`: `PhotoGrid` (row-packing grid), `Lightbox`, `Hero`, `Nav`, `GroupPage` + `SquareTile` (Analog/Digital pages), `FadeImage` (images fade in once loaded).
+- `styles/globals.css`: design tokens (colors, fonts, motion) and all shared styles: page shell, type, tiles, grid, lightbox, bio.
+- `lib/constants.ts`: the same motion values for Framer Motion, plus the z-index stack.
 
 ## Adding or changing photos
 
@@ -43,7 +44,7 @@ npm run lint       # ESLint
 Photos are served through `next/image`, which sends each screen a right-sized WebP
 (see `images` in `next.config.js`).
 
-Full-resolution originals are kept in the repo root and are gitignored. Only the resized copies in `public/photos/` are deployed.
+Full-resolution originals go in `originals/` (gitignored and never uploaded). Only the resized copies in `public/photos/` are deployed.
 
 ## Photo grid
 
@@ -54,3 +55,9 @@ Photos are never cropped. Each row is sized so its photos share one height:
 - a lone last photo is full width
 - on phones (<600px) every photo is full width
 - shoots that are all landscape use a simple 2-column grid
+
+## Motion
+
+One easing curve (`--ease-out` / `EASE_OUT`) everywhere. Pages fade in on navigation
+(`app/template.tsx`), tiles rise in with a stagger, photos fade in as they load, and the
+lightbox crossfades between photos. Everything respects the visitor's "reduce motion" setting.

@@ -4,26 +4,26 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/content/portfolio.config";
+import { DURATION, EASE_OUT } from "@/lib/constants";
+
+/** How long each slide is fully visible, in seconds. */
+const HOLD = 5;
 
 /**
- * Hero — Full-viewport landing hero (fills entire screen, no scroll).
- *
- * Crossfading slideshow with Ken Burns effect.
- * No overlaid name/tagline — those live in the Nav.
+ * Hero — full-viewport crossfading slideshow with a slow Ken Burns drift.
+ * The name and links live in the Nav, so nothing is overlaid here.
  */
 export default function Hero() {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const images = siteConfig.heroImages;
-  const DISPLAY_DURATION = 5000;
-  const FADE_DURATION = 1.5;
+  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (siteConfig.heroVideo || images.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, DISPLAY_DURATION);
+    if (images.length <= 1) return;
+    const timer = setInterval(() => setCurrent((i) => (i + 1) % images.length), HOLD * 1000);
     return () => clearInterval(timer);
   }, [images.length]);
+
+  const next = (current + 1) % images.length;
 
   return (
     <section
@@ -36,69 +36,38 @@ export default function Hero() {
         backgroundColor: "var(--black)",
       }}
     >
-      {siteConfig.heroVideo ? (
-        <video
-          src={siteConfig.heroVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
-      ) : (
-        <AnimatePresence>
+      <AnimatePresence>
+        <motion.div
+          key={current}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: DURATION.slow, ease: "easeInOut" }}
+          style={{ position: "absolute", inset: 0, overflow: "hidden" }}
+        >
+          {/* Drift runs through the whole hold + both crossfades, so motion never stops mid-fade */}
           <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: FADE_DURATION, ease: "easeInOut" }}
-            style={{
-              position: "absolute",
-              inset: 0,
-              overflow: "hidden",
-            }}
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.06 }}
+            transition={{ duration: HOLD + DURATION.slow * 2, ease: EASE_OUT }}
+            style={{ position: "absolute", inset: 0 }}
           >
-            <motion.div
-              initial={{ scale: 1.0 }}
-              animate={{ scale: 1.04 }}
-              transition={{
-                duration: DISPLAY_DURATION / 1000 + FADE_DURATION,
-                ease: "linear",
-              }}
-              style={{ position: "absolute", inset: "-2%" }}
-            >
-              <Image
-                src={images[currentIndex]}
-                alt=""
-                fill
-                sizes="100vw"
-                style={{ objectFit: "cover" }}
-                preload={currentIndex === 0}
-                quality={75}
-              />
-            </motion.div>
+            <Image
+              src={images[current]}
+              alt=""
+              fill
+              sizes="100vw"
+              preload={current === 0}
+              style={{ objectFit: "cover" }}
+            />
           </motion.div>
-        </AnimatePresence>
-      )}
+        </motion.div>
+      </AnimatePresence>
 
       {/* Load the next slide ahead of time so the crossfade never shows a blank frame */}
-      {!siteConfig.heroVideo && images.length > 1 && (
+      {images.length > 1 && (
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: 0, pointerEvents: "none" }}>
-          <Image
-            src={images[(currentIndex + 1) % images.length]}
-            alt=""
-            fill
-            sizes="100vw"
-            style={{ objectFit: "cover" }}
-            quality={75}
-          />
+          <Image src={images[next]} alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
         </div>
       )}
     </section>

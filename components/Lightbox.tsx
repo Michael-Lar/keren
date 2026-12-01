@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Z } from "@/lib/constants";
+import { AnimatePresence, motion } from "framer-motion";
+import { EASE_OUT, Z } from "@/lib/constants";
 import { type Photo } from "@/content/portfolio.config";
+import FadeImage from "./FadeImage";
 
 interface LightboxProps {
   photos: Photo[];
@@ -14,37 +15,45 @@ interface LightboxProps {
 }
 
 const THUMB_SIZE = 60;
+const SWIPE_THRESHOLD = 50;
 
 /**
- * Lightbox — Full-screen photo viewer with thumbnail strip (Vivian Maier style).
+ * Lightbox — full-screen viewer with a thumbnail strip (Vivian Maier style).
  *
- * - Left/right arrows, keyboard, swipe
- * - Caption below photo
- * - Horizontal thumbnail strip at bottom: click to jump, active has white border
- * - Auto-scroll strip to keep active thumbnail centered
+ * Arrows / keyboard / swipe to navigate; photos crossfade with a slight drift
+ * in the direction of travel. The previous and next photos are loaded ahead
+ * of time so navigation never shows an empty frame.
  */
 export default function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
   const [index, setIndex] = useState(initialIndex);
   const [direction, setDirection] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
+  const count = photos.length;
+  const photo = photos[index];
+
+  const go = useCallback(
+    (to: number, dir: number) => {
+      setDirection(dir);
+      setIndex((to + count) % count);
+    },
+    [count]
+  );
+  const goNext = useCallback(() => go(index + 1, 1), [go, index]);
+  const goPrev = useCallback(() => go(index - 1, -1), [go, index]);
+
+  // Lock page scroll, move focus into the dialog, and restore both on close
   useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    dialogRef.current?.focus();
     return () => {
       document.body.style.overflow = "";
+      previouslyFocused?.focus();
     };
   }, []);
-
-  const goNext = useCallback(() => {
-    setDirection(1);
-    setIndex((prev) => (prev + 1) % photos.length);
-  }, [photos.length]);
-
-  const goPrev = useCallback(() => {
-    setDirection(-1);
-    setIndex((prev) => (prev - 1 + photos.length) % photos.length);
-  }, [photos.length]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -56,38 +65,25 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, goNext, goPrev]);
 
-  // Scroll active thumbnail into view
+  // Keep the active thumbnail centered in the strip
   useEffect(() => {
-    const el = thumbRefs.current[index];
-    if (el) {
-      el.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    }
+    thumbRefs.current[index]?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [index]);
 
-  const photo = photos[index];
-
-  const variants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? 60 : -60,
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-    },
-    exit: (dir: number) => ({
-      x: dir > 0 ? -60 : 60,
-      opacity: 0,
-    }),
-  };
+  const neighbors = count > 1 ? [photos[(index + 1) % count], photos[(index - 1 + count) % count]] : [];
 
   // Only ever rendered after a click, so `document` always exists here.
   return createPortal(
     <motion.div
+      ref={dialogRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.3, ease: EASE_OUT }}
       style={{
         position: "fixed",
         inset: 0,
@@ -96,181 +92,72 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
         backdropFilter: "blur(4px)",
         display: "flex",
         flexDirection: "column",
+        outline: "none",
       }}
       onClick={onClose}
     >
-      {/* Photo counter — top-right */}
-      <div
-        style={{
-          position: "absolute",
-          top: "1.5rem",
-          right: "4rem",
-          fontFamily: "var(--font-dm-mono), monospace",
-          fontSize: "11px",
-          letterSpacing: "0.1em",
-          color: "var(--silver)",
-          pointerEvents: "none",
-        }}
-      >
-        {index + 1} / {photos.length}
+      <div className="label" style={{ position: "absolute", top: "1.6rem", right: "4rem", pointerEvents: "none" }}>
+        {index + 1} / {count}
       </div>
 
-      {/* Close button */}
       <button
+        className="icon-btn"
         onClick={(e) => {
           e.stopPropagation();
           onClose();
         }}
-        style={{
-          position: "absolute",
-          top: "1.25rem",
-          right: "1.5rem",
-          background: "none",
-          border: "none",
-          color: "var(--silver)",
-          fontSize: "1.5rem",
-          lineHeight: 1,
-          padding: "0.25rem",
-          transition: "color 0.2s",
-          zIndex: Z.lightbox + 1,
-        }}
-        onMouseEnter={(e) =>
-          (e.currentTarget.style.color = "var(--white)")
-        }
-        onMouseLeave={(e) =>
-          (e.currentTarget.style.color = "var(--silver)")
-        }
-        aria-label="Close lightbox"
+        style={{ position: "absolute", top: "1.25rem", right: "1.5rem", fontSize: "1.5rem", padding: "0.25rem", zIndex: 1 }}
+        aria-label="Close"
       >
         ×
       </button>
 
-      {/* Left arrow */}
-      {photos.length > 1 && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            goPrev();
-          }}
-          style={{
-            position: "absolute",
-            left: "1.25rem",
-            top: "50%",
-            transform: "translateY(-50%)",
-            background: "none",
-            border: "none",
-            color: "var(--silver)",
-            cursor: "pointer",
-            padding: "1rem 0.75rem",
-            transition: "color 0.2s",
-            zIndex: Z.lightbox + 1,
-          }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.color = "var(--white)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.color = "var(--silver)")
-          }
-          aria-label="Previous photo"
-        >
-          <svg
-            width="14"
-            height="24"
-            viewBox="0 0 14 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="11,2 3,12 11,22" />
-          </svg>
-        </button>
+      {count > 1 && (
+        <>
+          <ArrowButton side="left" onClick={goPrev} />
+          <ArrowButton side="right" onClick={goNext} />
+        </>
       )}
 
-      {/* Right arrow */}
-      {photos.length > 1 && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            goNext();
-          }}
-          style={{
-            position: "absolute",
-            right: "1.25rem",
-            top: "50%",
-            transform: "translateY(-50%)",
-            background: "none",
-            border: "none",
-            color: "var(--silver)",
-            cursor: "pointer",
-            padding: "1rem 0.75rem",
-            transition: "color 0.2s",
-            zIndex: Z.lightbox + 1,
-          }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.color = "var(--white)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.color = "var(--silver)")
-          }
-          aria-label="Next photo"
-        >
-          <svg
-            width="14"
-            height="24"
-            viewBox="0 0 14 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="3,2 11,12 3,22" />
-          </svg>
-        </button>
-      )}
-
-      {/* Main photo — flex-1, centered */}
+      {/* Main photo */}
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{
-          flex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "5rem 4rem 1rem",
-          minHeight: 0,
-          position: "relative",
-        }}
         onTouchStart={(e) => setTouchStart(e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchStart === null) return;
           const diff = touchStart - e.changedTouches[0].clientX;
-          if (Math.abs(diff) > 50) {
-            diff > 0 ? goNext() : goPrev();
+          if (Math.abs(diff) > SWIPE_THRESHOLD) {
+            if (diff > 0) goNext();
+            else goPrev();
           }
           setTouchStart(null);
         }}
+        style={{
+          flex: 1,
+          minHeight: 0,
+          position: "relative",
+          display: "grid",
+          placeItems: "center",
+          padding: "5rem 4rem 1rem",
+        }}
       >
-        <AnimatePresence mode="wait" custom={direction}>
+        {/* Outgoing and incoming photos share one grid cell, so they crossfade in place */}
+        <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={index}
             custom={direction}
-            variants={variants}
+            variants={{
+              enter: (dir: number) => ({ opacity: 0, x: dir * 24 }),
+              center: { opacity: 1, x: 0 },
+              exit: (dir: number) => ({ opacity: 0, x: dir * -24 }),
+            }}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              maxWidth: "88vw",
-              maxHeight: "100%",
-            }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+            style={{ gridArea: "1 / 1" }}
           >
-            <Image
+            <FadeImage
               src={photo.src}
               alt={photo.caption || `Photo ${index + 1}`}
               width={photo.width}
@@ -284,96 +171,60 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
                 width: "auto",
                 height: "auto",
                 objectFit: "contain",
-                display: "block",
               }}
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Caption — bottom-left, Vivian Maier style */}
         {photo.caption && (
           <p
-            key={`caption-${index}`}
             style={{
               position: "absolute",
               bottom: "1.25rem",
               left: "4rem",
-              fontFamily: "var(--font-dm-mono), monospace",
+              maxWidth: "480px",
+              fontFamily: "var(--font-mono)",
               fontSize: "14px",
               letterSpacing: "0.03em",
-              color: "var(--silver)",
               lineHeight: 1.5,
-              maxWidth: "480px",
+              color: "var(--silver)",
               pointerEvents: "none",
-              opacity: 0.85,
             }}
           >
             {photo.caption}
           </p>
         )}
+
+        {/* Warm the cache for the photos either side */}
+        <div aria-hidden="true" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
+          {neighbors.map((n) => (
+            <Image key={n.src} src={n.src} alt="" width={n.width} height={n.height} sizes="88vw" quality={85} />
+          ))}
+        </div>
       </div>
 
-      {/* Thumbnail strip — Vivian Maier style */}
-      {photos.length > 1 && (
+      {/* Thumbnail strip */}
+      {count > 1 && (
         <div
-          className="thumbnail-strip"
           onClick={(e) => e.stopPropagation()}
-          style={{
-            flexShrink: 0,
-            padding: "1rem 2rem 1.5rem",
-            borderTop: "1px solid var(--mid)",
-          }}
+          style={{ flexShrink: 0, padding: "1rem 2rem 1.5rem", borderTop: "1px solid var(--mid)" }}
         >
           <div
-            style={{
-              display: "flex",
-              gap: "8px",
-              overflowX: "auto",
-              overflowY: "hidden",
-              justifyContent: "flex-start",
-              paddingBottom: "4px",
-              scrollSnapType: "x mandatory",
-              scrollbarWidth: "none",
-              msOverflowStyle: "none",
-            }}
             className="thumbnail-strip-scroll"
+            style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "4px", scrollSnapType: "x mandatory" }}
           >
             {photos.map((p, i) => (
               <button
-                key={i}
+                key={p.src}
                 type="button"
+                className="thumb"
+                aria-current={i === index}
+                aria-label={`Go to photo ${i + 1}`}
                 ref={(el) => {
                   thumbRefs.current[i] = el;
                 }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setDirection(i > index ? 1 : -1);
-                  setIndex(i);
-                }}
-                style={{
-                  flexShrink: 0,
-                  width: THUMB_SIZE,
-                  height: THUMB_SIZE,
-                  padding: 0,
-                  border:
-                    i === index
-                      ? "2px solid var(--white)"
-                      : "2px solid transparent",
-                  borderRadius: "2px",
-                  overflow: "hidden",
-                  background: "var(--charcoal)",
-                  cursor: "pointer",
-                  opacity: i === index ? 1 : 0.4,
-                  transition: "opacity 0.2s, border-color 0.2s",
-                  scrollSnapAlign: "center",
-                }}
-                onMouseEnter={(e) => {
-                  if (i !== index) e.currentTarget.style.opacity = "0.7";
-                }}
-                onMouseLeave={(e) => {
-                  if (i !== index) e.currentTarget.style.opacity = "0.4";
-                }}
-                aria-label={`Go to photo ${i + 1}`}
+                onClick={() => go(i, i > index ? 1 : -1)}
+                style={{ width: THUMB_SIZE, height: THUMB_SIZE }}
               >
                 <Image
                   src={p.src}
@@ -381,12 +232,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
                   width={THUMB_SIZE}
                   height={THUMB_SIZE}
                   sizes={`${THUMB_SIZE}px`}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </button>
             ))}
@@ -395,5 +241,40 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
       )}
     </motion.div>,
     document.body
+  );
+}
+
+function ArrowButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
+  return (
+    <button
+      className="icon-btn"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      style={{
+        position: "absolute",
+        [side]: "1.25rem",
+        top: "50%",
+        transform: "translateY(-50%)",
+        padding: "1rem 0.75rem",
+        zIndex: 1,
+      }}
+      aria-label={side === "left" ? "Previous photo" : "Next photo"}
+    >
+      <svg
+        width="14"
+        height="24"
+        viewBox="0 0 14 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points={side === "left" ? "11,2 3,12 11,22" : "3,2 11,12 3,22"} />
+      </svg>
+    </button>
   );
 }

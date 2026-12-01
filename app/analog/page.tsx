@@ -1,10 +1,7 @@
-import { siteConfig } from "@/content/portfolio.config";
-import GroupPageContent from "@/components/GroupPageContent";
+import GroupPage from "@/components/GroupPage";
 
-export const metadata = {
-  title: `Analog — ${siteConfig.name}`,
-};
+export const metadata = { title: "Analog" };
 
 export default function AnalogPage() {
-  return <GroupPageContent groupId="analog" />;
+  return <GroupPage groupId="analog" />;
 }
