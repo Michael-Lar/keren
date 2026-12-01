@@ -27,19 +27,22 @@ npm run lint       # ESLint
 
 ## Adding or changing photos
 
-1. Put JPGs in `public/photos/<group>/<category>/` named `01.jpg`, `02.jpg`, … in display order.
+1. Put JPGs in `public/photos/<group>/<category>/` named `01.jpg`, `02.jpg`, … in display order
+   (delete the old files first when replacing a whole set).
    About 2000–2500px on the long edge, under 1 MB each.
-2. Run `npm run gen-meta` to record each photo's dimensions.
-3. Point the shoot at them in `portfolio.config.ts`:
+2. Run `npm run gen-meta`. It renames each file to include a fingerprint of its contents
+   (`03.jpg` → `03-a1b2c3d4.jpg`) and records its dimensions. A reordered or re-edited photo
+   gets a new name, so caches never show the old picture.
+3. A new category needs one entry in `portfolio.config.ts`. No counts or file names:
    ```ts
    {
      id: "people",
      title: "People",
-     coverImage: "/photos/analog/people/01.jpg",
-     photos: photos(folder("analog/people", 8)), // 8 = number of files
+     coverImage: photoAt("analog/people", 1), // 1st photo in the folder
+     photos: album("analog/people"),          // every photo, in file-name order
    }
    ```
-4. Run `npm run build`. It fails with a clear message if any listed photo is missing.
+4. Run `npm run build`. It fails with a clear message if a folder is empty or missing.
 
 Photos are served through `next/image`, which sends each screen a right-sized WebP
 (see `images` in `next.config.js`).

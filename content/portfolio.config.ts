@@ -21,36 +21,37 @@ export type PhotoAspect = "3:4" | "4:3" | "1:1";
 
 type _Meta = { src: string; width: number; height: number; aspect: PhotoAspect };
 
-const _metaMap = new Map<string, _Meta>(
-  (photoMetaRaw as _Meta[]).map((m) => [m.src, m])
-);
+const _meta = photoMetaRaw as _Meta[];
 
-/** Build a photo array from src paths and optional captions. */
-function photos(srcs: string[], captions: (string | undefined)[] = []): Photo[] {
-  return srcs.map((src, i) => {
-    const m = _metaMap.get(src);
-    if (!m) {
-      // Fail the build loudly instead of shipping a broken image.
-      throw new Error(
-        `Photo not found: ${src}. Check the file exists in public/, then run \`npm run gen-meta\`.`
-      );
-    }
-    return {
-      src,
-      caption: captions[i] ?? "",
-      aspect: m.aspect,
-      width: m.width,
-      height: m.height,
-      ratio: m.width / m.height,
-    };
-  });
+/**
+ * Every photo in public/photos/<dir>/, in file-name order (01-…, 02-…).
+ * File names carry a content hash (added by `npm run gen-meta`), so this
+ * never needs a count or exact names.
+ */
+function album(dir: string): Photo[] {
+  const prefix = `/photos/${dir}/`;
+  const found = _meta.filter((m) => m.src.startsWith(prefix) && !m.src.slice(prefix.length).includes("/"));
+  if (found.length === 0) {
+    // Fail the build loudly instead of shipping an empty gallery.
+    throw new Error(`No photos in public${prefix}. Add files, then run \`npm run gen-meta\`.`);
+  }
+  return found.map((m) => ({
+    src: m.src,
+    caption: "",
+    aspect: m.aspect,
+    width: m.width,
+    height: m.height,
+    ratio: m.width / m.height,
+  }));
 }
 
-/** Numbered photos in a folder: /photos/<dir>/01.jpg … NN.jpg */
-function folder(dir: string, count: number): string[] {
-  return Array.from({ length: count }, (_, i) =>
-    `/photos/${dir}/${String(i + 1).padStart(2, "0")}.jpg`
-  );
+/** The nth photo (1-based) of a folder, e.g. photoAt("analog/places", 6). */
+function photoAt(dir: string, n: number): string {
+  const photos = album(dir);
+  if (n < 1 || n > photos.length) {
+    throw new Error(`photoAt("${dir}", ${n}): that folder has ${photos.length} photos.`);
+  }
+  return photos[n - 1].src;
 }
 
 // ============================================================
@@ -78,7 +79,7 @@ export const siteConfig = {
       "Keren Lifschitz is an Israeli-American artist based in New York City, frequently returning to her other homes in Los Angeles, California, and Israel. She holds a BFA in Photography from Parsons School of Design and a BA in Psychology from The New School; and is currently pursuing a PhD in Psychology.",
       "Her artistic practice is rooted in documentary photography, with occasional explorations into experimental approaches to image-making and post-production processes.",
     ],
-    image: "/photos/bio/portrait.jpg",
+    image: photoAt("bio", 1),
   },
 
   /**
@@ -95,11 +96,11 @@ export const siteConfig = {
    */
   heroImages: [
     // TEMPORARY: placeholders from Analog until the homepage album arrives
-    "/photos/analog/places/06.jpg",
-    "/photos/analog/architecture/01.jpg",
-    "/photos/analog/things/02.jpg",
-    "/photos/analog/people/01.jpg",
-    "/photos/analog/places/03.jpg",
+    photoAt("analog/places", 6),
+    photoAt("analog/architecture", 1),
+    photoAt("analog/things", 2),
+    photoAt("analog/people", 1),
+    photoAt("analog/places", 3),
   ],
 
   /**
@@ -116,26 +117,26 @@ export const siteConfig = {
         {
           id: "people",
           title: "People",
-          coverImage: "/photos/analog/people/01.jpg",
-          photos: photos(folder("analog/people", 8)),
+          coverImage: photoAt("analog/people", 1),
+          photos: album("analog/people"),
         },
         {
           id: "places",
           title: "Places",
-          coverImage: "/photos/analog/places/01.jpg",
-          photos: photos(folder("analog/places", 10)),
+          coverImage: photoAt("analog/places", 1),
+          photos: album("analog/places"),
         },
         {
           id: "things",
           title: "Things",
-          coverImage: "/photos/analog/things/01.jpg",
-          photos: photos(folder("analog/things", 8)),
+          coverImage: photoAt("analog/things", 1),
+          photos: album("analog/things"),
         },
         {
           id: "architecture",
           title: "Architecture",
-          coverImage: "/photos/analog/architecture/01.jpg",
-          photos: photos(folder("analog/architecture", 16)),
+          coverImage: photoAt("analog/architecture", 1),
+          photos: album("analog/architecture"),
         },
       ],
     },
@@ -147,8 +148,8 @@ export const siteConfig = {
         {
           id: "live-music",
           title: "Live Music",
-          coverImage: "/photos/live-music/whitewater-11-29-24/01.jpg",
-          photos: photos(folder("live-music/whitewater-11-29-24", 39)),
+          coverImage: photoAt("live-music/whitewater-11-29-24", 1),
+          photos: album("live-music/whitewater-11-29-24"),
         },
       ],
     },

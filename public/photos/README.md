@@ -3,8 +3,8 @@
 Resized, web-ready photos (about 2048px on the long edge). Everything here is deployed.
 
 ```
-bio/portrait.jpg      Bio page portrait
-analog/people/        01.jpg … in display order
+bio/portrait-….jpg    Bio page portrait
+analog/people/        01-….jpg … in display order (suffix = content fingerprint)
 analog/places/
 analog/things/
 analog/architecture/
