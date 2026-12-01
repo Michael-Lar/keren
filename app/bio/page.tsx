@@ -32,7 +32,7 @@ export default function BioPage() {
               style={{
                 position: "relative",
                 width: "100%",
-                aspectRatio: "3/4",
+                aspectRatio: "2/3",
                 overflow: "hidden",
               }}
             >
@@ -41,10 +41,7 @@ export default function BioPage() {
                 alt={siteConfig.name}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                style={{
-                  objectFit: "cover",
-                  filter: "contrast(1.05) brightness(0.95)",
-                }}
+                style={{ objectFit: "cover" }}
                 quality={85}
               />
             </div>

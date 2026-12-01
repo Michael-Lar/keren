@@ -75,10 +75,10 @@ export const siteConfig = {
    */
   bio: {
     paragraphs: [
-      "Third year student in a 5 year dual degree program at The New School and Parsons School of Design, studying Psychology (BA) and Photography (BFA).",
-      "I work across film and digital — from street and portraits to live music and constructed stills. My work lives in the space between the decisive moment and the one you almost missed.",
+      "Keren Lifschitz is an Israeli-American artist based in New York City, frequently returning to her other homes in Los Angeles, California, and Israel. She holds a BFA in Photography from Parsons School of Design and a BA in Psychology from The New School; and is currently pursuing a PhD in Psychology.",
+      "Her artistic practice is rooted in documentary photography, with occasional explorations into experimental approaches to image-making and post-production processes.",
     ],
-    image: "/photos/analog/people/03.jpg", // TEMPORARY until the bio photo arrives
+    image: "/photos/bio/portrait.jpg",
   },
 
   /**
