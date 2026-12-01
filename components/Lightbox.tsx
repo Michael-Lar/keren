@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { Z } from "@/lib/constants";
 import { type Photo } from "@/content/portfolio.config";
 
@@ -25,13 +26,8 @@ const THUMB_SIZE = 60;
 export default function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
   const [index, setIndex] = useState(initialIndex);
   const [direction, setDirection] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -85,8 +81,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
     }),
   };
 
-  if (!mounted) return null;
-
+  // Only ever rendered after a click, so `document` always exists here.
   return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
@@ -275,10 +270,14 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
               maxHeight: "100%",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={photo.src}
               alt={photo.caption || `Photo ${index + 1}`}
+              width={photo.width}
+              height={photo.height}
+              sizes="88vw"
+              quality={85}
+              preload
               style={{
                 maxHeight: "calc(100vh - 220px)",
                 maxWidth: "88vw",
@@ -376,11 +375,12 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
                 }}
                 aria-label={`Go to photo ${i + 1}`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={p.src}
                   alt=""
-                  loading="lazy"
+                  width={THUMB_SIZE}
+                  height={THUMB_SIZE}
+                  sizes={`${THUMB_SIZE}px`}
                   style={{
                     width: "100%",
                     height: "100%",

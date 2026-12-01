@@ -11,13 +11,9 @@ interface Props {
 }
 
 export default function ShootPageClient({ group, shoot }: Props) {
-  const isSpaces = (shoot as { parent?: string }).parent === "Spaces";
-
-  const backHref = isSpaces ? "/spaces" : `/${group.id}`;
-  const backLabel = isSpaces ? "Spaces" : group.title;
-  const breadcrumb = isSpaces
-    ? `Analog / Spaces / ${shoot.title}`
-    : `${group.title} / ${shoot.title}`;
+  const backHref = `/${group.id}`;
+  const backLabel = group.title;
+  const breadcrumb = `${group.title} / ${shoot.title}`;
 
   return (
     <main

@@ -10,7 +10,7 @@ import { Z } from "@/lib/constants";
  * Nav — Fixed transparent navigation on every page.
  *
  * Left: Name → links home
- * Right: ANALOG · DIGITAL · BIO · CONTACT
+ * Right: ANALOG · DIGITAL · BIO
  * Mobile: hamburger → full-screen overlay
  */
 export default function Nav() {
@@ -20,7 +20,6 @@ export default function Nav() {
     { href: "/analog", label: "ANALOG" },
     { href: "/digital", label: "DIGITAL" },
     { href: "/bio", label: "BIO" },
-    { href: "/contact", label: "CONTACT" },
   ];
 
   return (

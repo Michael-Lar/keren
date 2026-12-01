@@ -54,6 +54,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // Keep page navigations instant despite `scroll-behavior: smooth` in globals.css
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${dmMono.variable} ${lora.variable}`}
     >
       <body>

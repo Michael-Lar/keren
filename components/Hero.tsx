@@ -80,12 +80,26 @@ export default function Hero() {
                 fill
                 sizes="100vw"
                 style={{ objectFit: "cover" }}
-                priority={currentIndex === 0}
+                preload={currentIndex === 0}
                 quality={75}
               />
             </motion.div>
           </motion.div>
         </AnimatePresence>
+      )}
+
+      {/* Load the next slide ahead of time so the crossfade never shows a blank frame */}
+      {!siteConfig.heroVideo && images.length > 1 && (
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: 0, pointerEvents: "none" }}>
+          <Image
+            src={images[(currentIndex + 1) % images.length]}
+            alt=""
+            fill
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+            quality={75}
+          />
+        </div>
       )}
     </section>
   );

@@ -3,7 +3,7 @@ import { siteConfig, getShootById, getGroupForShoot } from "@/content/portfolio.
 import ShootPageClient from "./ShootPageClient";
 
 interface Props {
-  params: { shootId: string };
+  params: Promise<{ shootId: string }>;
 }
 
 /**
@@ -18,17 +18,19 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const shoot = getShootById(params.shootId);
-  const group = getGroupForShoot(params.shootId);
+  const { shootId } = await params;
+  const shoot = getShootById(shootId);
+  const group = getGroupForShoot(shootId);
   if (!shoot || !group) return {};
   return {
     title: `${shoot.title} — ${group.title} — ${siteConfig.name}`,
   };
 }
 
-export default function ShootPage({ params }: Props) {
-  const shoot = getShootById(params.shootId);
-  const group = getGroupForShoot(params.shootId);
+export default async function ShootPage({ params }: Props) {
+  const { shootId } = await params;
+  const shoot = getShootById(shootId);
+  const group = getGroupForShoot(shootId);
   if (!shoot || !group) notFound();
 
   return <ShootPageClient group={group} shoot={shoot} />;

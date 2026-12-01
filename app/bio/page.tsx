@@ -45,7 +45,7 @@ export default function BioPage() {
                   objectFit: "cover",
                   filter: "contrast(1.05) brightness(0.95)",
                 }}
-                quality={90}
+                quality={85}
               />
             </div>
           </motion.div>

@@ -117,71 +117,46 @@ img {
   min-height: 100vh;
 }
 
-/* Analog + Spaces pages — 2×2 square grid */
-.analog-grid {
+/* Group pages (/analog, /digital) — square tiles, 2 per row */
+.group-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 @media (min-width: 768px) {
-  .analog-grid {
+  .group-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Digital page — two independent columns that stack items vertically.
-   Left: Live Music (3:2) over Nature (2:3).
-   Right: Portraits (2:3) over Projects (3:2).
-   Heights balance naturally since 3:2 + 2:3 = 2:3 + 3:2. */
-.digital-puzzle {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
-}
-
-@media (min-width: 768px) {
-  .digital-puzzle {
-    flex-direction: row;
-  }
-}
-
-.digital-col {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
-  flex: 1;
-  min-width: 0;
-}
-
 /* ============================================================
-   PHOTO GRID — shoot page
-   Mixed shoots (portrait + landscape):
-     3-column grid, landscape (.wide) spans 2 cols, portrait spans 1.
-     Landscape containers have a forced 4:3 aspect-ratio so their
-     height matches adjacent portrait images — zero gap between rows.
-
-   Uniform shoots (all same aspect, e.g. all concert 4:3):
-     2-column grid, every photo spans 1 col — no empty slots.
-
-   Gap: 0 everywhere. Images are flush / touching.
+   PHOTO GRID — shoot page (components/PhotoGrid.tsx)
+   Mixed shoots: row-packing. Each cell's flex-grow is its aspect
+   ratio (--ratio), so photos in a row share one height. No cropping,
+   no gaps. Phones: rows stack and every photo is full width.
    ============================================================ */
 
-/* Mixed: 3 CSS columns — images stack at natural height, zero gaps always */
-.photo-grid {
-  columns: 3;
-  column-gap: 0;
+.photo-row {
+  display: flex;
+  align-items: flex-start;
+  line-height: 0;
+  font-size: 0;
 }
 
-@media (max-width: 767px) {
-  .photo-grid {
-    columns: 2;
+.photo-cell {
+  flex: var(--ratio, 1) 1 0%;
+  min-width: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 599px) {
+  .photo-row {
+    flex-direction: column;
   }
-}
-
-@media (max-width: 479px) {
-  .photo-grid {
-    columns: 1;
+  .photo-cell {
+    flex: none;
+    width: 100%;
   }
 }
 
@@ -200,7 +175,7 @@ img {
 }
 
 .photo-grid-item {
-  break-inside: avoid;
+  cursor: pointer;
   animation: gridFadeIn 0.5s ease-out both;
 }
 
@@ -213,6 +188,13 @@ img {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Keyboard focus ring for grid photos (mouse clicks don't show it) */
+.photo-cell:focus-visible,
+.photo-grid-item:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -2px;
 }
 
 /* ============================================================

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { AnimatePresence } from "framer-motion";
 import { type Photo } from "@/content/portfolio.config";
 import Lightbox from "./Lightbox";
 
@@ -8,19 +10,12 @@ interface PhotoGridProps {
   photos: Photo[];
 }
 
-type Aspect = Photo["aspect"];
-
-function numericRatio(aspect: Aspect): number {
-  if (aspect === "4:3") return 4 / 3;
-  if (aspect === "3:4") return 3 / 4;
-  return 1;
-}
-
 /**
  * Row-packing algorithm:
  * - Landscape always pairs with the next photo → 2-image row
  * - 2+ consecutive non-landscape photos → 3-image row
  * - Solo photo at end → full-width row
+ * On phones (<600px) rows stack, so every photo is full width (see globals.css).
  */
 function buildRows(photos: Photo[]): Photo[][] {
   const rows: Photo[][] = [];
@@ -68,83 +63,120 @@ function buildRows(photos: Photo[]): Photo[][] {
   return rows;
 }
 
+/** Widest the grid gets: ShootPageClient caps at 1200px with 40px side padding. */
+const GRID_MAX = 1120;
+
+/** `sizes` hint for a photo taking `share` (0–1) of the grid width on desktop. */
+function sizesFor(share: number, mobileBreakpoint: number): string {
+  const pct = Math.round(share * 100);
+  return `(max-width: ${mobileBreakpoint}px) 100vw, (max-width: 1200px) ${pct}vw, ${Math.round(GRID_MAX * share)}px`;
+}
+
+interface GridPhotoProps {
+  photo: Photo;
+  index: number;
+  sizes: string;
+  className: string;
+  style?: CSSProperties;
+  onOpen: (index: number) => void;
+}
+
+function GridPhoto({ photo, index, sizes, className, style, onOpen }: GridPhotoProps) {
+  const label = photo.caption || `Photo ${index + 1}`;
+  return (
+    <div
+      className={className}
+      style={style}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${label}`}
+      onClick={() => onOpen(index)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen(index);
+        }
+      }}
+    >
+      <Image
+        src={photo.src}
+        alt={label}
+        width={photo.width}
+        height={photo.height}
+        sizes={sizes}
+        quality={85}
+        loading={index < 6 ? "eager" : "lazy"}
+        style={{ width: "100%", height: "auto", display: "block" }}
+      />
+    </div>
+  );
+}
+
 export default function PhotoGrid({ photos }: PhotoGridProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const allLandscape = photos.every((p) => p.aspect === "4:3");
+  const lightbox = (
+    <AnimatePresence>
+      {lightboxIndex !== null && (
+        <Lightbox photos={photos} initialIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />
+      )}
+    </AnimatePresence>
+  );
 
   // All-landscape shoots use a simple 2-col uniform grid
-  if (allLandscape) {
+  if (photos.every((p) => p.aspect === "4:3")) {
     return (
       <>
         <div className="photo-grid-uniform" style={{ padding: "0.5rem 0 3rem" }}>
           {photos.map((photo, index) => (
-            <div
-              key={index}
+            <GridPhoto
+              key={photo.src}
+              photo={photo}
+              index={index}
+              sizes={sizesFor(0.5, 479)}
               className="photo-grid-item"
-              onClick={() => setLightboxIndex(index)}
-              style={{ cursor: "pointer", animationDelay: `${Math.min(index * 0.04, 0.4)}s` }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={photo.src}
-                alt={photo.caption || `Photo ${index + 1}`}
-                loading={index < 4 ? "eager" : "lazy"}
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
-            </div>
+              style={{ animationDelay: `${Math.min(index * 0.04, 0.4)}s` }}
+              onOpen={setLightboxIndex}
+            />
           ))}
         </div>
-        {lightboxIndex !== null && (
-          <Lightbox photos={photos} initialIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />
-        )}
+        {lightbox}
       </>
     );
   }
 
-  // Mixed-aspect shoots use the row-packing algorithm
-  const rows = buildRows(photos);
-
-  // Build a flat index map so clicks open the correct lightbox index
-  let globalIndex = 0;
-  const indexedRows = rows.map((row) =>
-    row.map((photo) => ({ photo, index: globalIndex++ }))
-  );
+  // Mixed-aspect shoots use the row-packing algorithm.
+  // Track each photo's position in the original list so clicks open the right lightbox slide.
+  const rows: { photo: Photo; index: number }[][] = [];
+  let next = 0;
+  for (const row of buildRows(photos)) {
+    rows.push(row.map((photo) => ({ photo, index: next++ })));
+  }
 
   return (
     <>
       <div style={{ padding: "0.5rem 0 3rem", display: "flex", flexDirection: "column" }}>
-        {indexedRows.map((row, rowIdx) => (
-          <div
-            key={rowIdx}
-            style={{ display: "flex", alignItems: "flex-start", lineHeight: 0, fontSize: 0 }}
-          >
-            {row.map(({ photo, index }) => (
-              <div
-                key={photo.src}
-                onClick={() => setLightboxIndex(index)}
-                style={{
-                  flex: numericRatio(photo.aspect),
-                  cursor: "pointer",
-                  minWidth: 0,
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.src}
-                  alt={photo.caption || `Photo ${index + 1}`}
-                  loading={index < 6 ? "eager" : "lazy"}
-                  style={{ width: "100%", height: "auto", display: "block" }}
+        {rows.map((row, rowIdx) => {
+          const rowRatio = row.reduce((sum, { photo }) => sum + photo.ratio, 0);
+          return (
+            <div key={rowIdx} className="photo-row">
+              {row.map(({ photo, index }) => (
+                <GridPhoto
+                  key={photo.src}
+                  photo={photo}
+                  index={index}
+                  sizes={sizesFor(photo.ratio / rowRatio, 599)}
+                  className="photo-cell"
+                  // Width share = aspect ratio, so every photo in a row is the same height
+                  style={{ "--ratio": photo.ratio } as CSSProperties}
+                  onOpen={setLightboxIndex}
                 />
-              </div>
-            ))}
-          </div>
-        ))}
+              ))}
+            </div>
+          );
+        })}
       </div>
-
-      {lightboxIndex !== null && (
-        <Lightbox photos={photos} initialIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />
-      )}
+      {lightbox}
     </>
   );
 }

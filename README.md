@@ -1,173 +1,56 @@
-# Film Portfolio
+# Keren Lifschitz — Photography Portfolio
 
-A world-class film photography portfolio. Three-level architecture: landing → section → shoot. Fully static, deployable to Vercel for free.
-
-## Quick Start
+Static Next.js 16 site (App Router, React 19, TypeScript, Tailwind, Framer Motion). No backend; deploys to Vercel.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # production build (also catches missing photos)
+npm run lint       # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
----
-
-## Managing Your Content
-
-**Everything lives in one file: `content/portfolio.config.ts`**
-
-You never need to touch any other file to manage your portfolio.
-
-### Change your name, tagline, or bio
-
-Open `content/portfolio.config.ts` and edit the top-level fields:
-
-```ts
-name: "Your Name",
-tagline: "Film Photography",
-bio: {
-  paragraphs: ["First paragraph...", "Second paragraph..."],
-  image: "/photos/bio/portrait.jpg",
-},
-contact: {
-  email: "you@email.com",
-  instagram: "yourhandle", // without the @
-},
-```
-
----
-
-## Photo Folder Structure
+## Structure
 
 ```
-public/photos/
-├── hero/
-│   ├── 1.jpg
-│   ├── 2.jpg
-│   └── ...
-├── bio/
-│   └── portrait.jpg
-├── live-music/
-│   ├── cover.jpg
-│   ├── gov-ball-2024/
-│   │   ├── cover.jpg
-│   │   ├── 01.jpg
-│   │   └── 02.jpg
-│   └── late-night-club/
-│       ├── cover.jpg
-│       └── 01.jpg
-├── street/
-│   ├── cover.jpg
-│   └── new-york/
-│       ├── cover.jpg
-│       └── 01.jpg
-├── portraits/
-│   ├── cover.jpg
-│   └── ...
-└── nature/
-    ├── cover.jpg
-    └── ...
+/                    Full-screen hero slideshow
+/analog              2×2 tiles: People · Places · Things · Architecture
+/digital             Square tiles: Live Music · Projects
+/shoot/[shootId]     Photo grid + full-screen lightbox for one category
+/bio                 Portrait, bio text, email + Instagram
 ```
 
-See `public/photos/README.md` for full details.
+- `content/portfolio.config.ts`: all content (name, bio, contact, hero images, groups → shoots → photos). Most edits happen here.
+- `content/photo-meta.json`: generated width/height for every photo. Don't edit by hand.
+- `components/`: `PhotoGrid` (row-packing grid), `Lightbox`, `Hero`, `Nav`, `GroupPageContent` + `SquareTile` (Analog/Digital pages).
+- `styles/globals.css`: color tokens (`--black`, `--white`, …) and layout classes.
 
----
+## Adding or changing photos
 
-## Add a New Section
+1. Put JPGs in `public/photos/<group>/<category>/` named `01.jpg`, `02.jpg`, … in display order.
+   About 2000–2500px on the long edge, under 1 MB each.
+2. Run `npm run gen-meta` to record each photo's dimensions.
+3. Point the shoot at them in `portfolio.config.ts`:
+   ```ts
+   {
+     id: "people",
+     title: "People",
+     coverImage: "/photos/analog/people/01.jpg",
+     photos: photos(folder("analog/people", 8)), // 8 = number of files
+   }
+   ```
+4. Run `npm run build`. It fails with a clear message if any listed photo is missing.
 
-1. Create the folder: `public/photos/my-new-section/cover.jpg`
-2. Add to `portfolio.config.ts`:
+Photos are served through `next/image`, which sends each screen a right-sized WebP
+(see `images` in `next.config.js`).
 
-```ts
-{
-  id: "my-new-section",      // becomes the URL slug
-  title: "My New Section",
-  coverImage: "/photos/my-new-section/cover.jpg",
-  description: "One line description.",
-  shoots: []
-}
-```
+Full-resolution originals are kept in the repo root and are gitignored. Only the resized copies in `public/photos/` are deployed.
 
----
+## Photo grid
 
-## Add a New Shoot Within a Section
+Photos are never cropped. Each row is sized so its photos share one height:
 
-1. Create: `public/photos/[section-id]/[shoot-id]/cover.jpg`
-2. Add your photos: `01.jpg`, `02.jpg`, etc.
-3. Add to the section's `shoots` array in config:
-
-```ts
-{
-  id: "my-shoot",
-  title: "My Shoot",
-  coverImage: "/photos/live-music/my-shoot/cover.jpg",
-  photos: [
-    { src: "/photos/live-music/my-shoot/01.jpg", caption: "Location, date" },
-    { src: "/photos/live-music/my-shoot/02.jpg", caption: "" }, // empty = no caption
-  ]
-}
-```
-
----
-
-## Add Photos to an Existing Shoot
-
-Drop the file in the shoot's folder, then add to `photos`:
-
-```ts
-{ src: "/photos/live-music/gov-ball-2024/06.jpg", caption: "Your caption" }
-```
-
----
-
-## Add a Hero Video
-
-When you have a showreel, set `heroVideo` in config:
-
-```ts
-heroVideo: "/videos/reel.mp4",
-```
-
-Drop `reel.mp4` in `public/videos/`. The video replaces the image slideshow automatically. Set back to `null` to return to images.
-
----
-
-## Image Guidelines
-
-- **Format:** JPG or WebP (not PNG — too large)
-- **Hero images:** 1920px wide, under 2MB each
-- **Section/shoot cover tiles:** 800–1200px wide, under 1MB
-- **Shoot photos:** 1400–1800px on the long edge, under 3MB
-- **Bio portrait:** 800px wide, under 1MB
-
----
-
-## Deploy to Vercel
-
-```bash
-npx vercel
-```
-
-Follow the prompts. Your site will be live at a `.vercel.app` URL instantly.
-
-### Connect a Custom Domain
-
-1. In the Vercel dashboard → your project → Settings → Domains
-2. Add your domain (e.g. `callowayfilm.com`)
-3. Update your DNS records as instructed by Vercel
-4. SSL is automatic
-
----
-
-## Site Architecture
-
-```
-Level 1: /                          — Landing: hero + 4 section tiles
-Level 2: /section/[id]              — Section: shoot/album grid
-Level 3: /section/[id]/[shoot-id]   — Shoot: photo scroll + lightbox
-```
-
-Additional pages:
-- `/bio` — Portrait + bio paragraphs + contact
-- `/contact` — Simple centered contact page
+- a landscape photo pairs with the next photo (2 per row)
+- 2–3 consecutive portrait/square photos share a row
+- a lone last photo is full width
+- on phones (<600px) every photo is full width
+- shoots that are all landscape use a simple 2-column grid

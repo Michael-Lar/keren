@@ -19,24 +19,38 @@ import photoMetaRaw from "./photo-meta.json";
 
 export type PhotoAspect = "3:4" | "4:3" | "1:1";
 
-const _metaMap = new Map<string, PhotoAspect>(
-  (photoMetaRaw as { src: string; aspect: PhotoAspect }[]).map((m) => [
-    m.src,
-    m.aspect,
-  ])
+type _Meta = { src: string; width: number; height: number; aspect: PhotoAspect };
+
+const _metaMap = new Map<string, _Meta>(
+  (photoMetaRaw as _Meta[]).map((m) => [m.src, m])
 );
 
-/** Returns the auto-detected aspect ratio for a photo src path. */
-function a(src: string): PhotoAspect {
-  return _metaMap.get(src) ?? "4:3";
+/** Build a photo array from src paths and optional captions. */
+function photos(srcs: string[], captions: (string | undefined)[] = []): Photo[] {
+  return srcs.map((src, i) => {
+    const m = _metaMap.get(src);
+    if (!m) {
+      // Fail the build loudly instead of shipping a broken image.
+      throw new Error(
+        `Photo not found: ${src}. Check the file exists in public/, then run \`npm run gen-meta\`.`
+      );
+    }
+    return {
+      src,
+      caption: captions[i] ?? "",
+      aspect: m.aspect,
+      width: m.width,
+      height: m.height,
+      ratio: m.width / m.height,
+    };
+  });
 }
 
-/** Build a photo array from src paths and optional captions. */
-function photos(
-  srcs: string[],
-  captions: (string | undefined)[] = []
-): { src: string; caption: string; aspect: PhotoAspect }[] {
-  return srcs.map((src, i) => ({ src, caption: captions[i] ?? "", aspect: a(src) }));
+/** Numbered photos in a folder: /photos/<dir>/01.jpg … NN.jpg */
+function folder(dir: string, count: number): string[] {
+  return Array.from({ length: count }, (_, i) =>
+    `/photos/${dir}/${String(i + 1).padStart(2, "0")}.jpg`
+  );
 }
 
 // ============================================================
@@ -64,11 +78,11 @@ export const siteConfig = {
       "Third year student in a 5 year dual degree program at The New School and Parsons School of Design, studying Psychology (BA) and Photography (BFA).",
       "I work across film and digital — from street and portraits to live music and constructed stills. My work lives in the space between the decisive moment and the one you almost missed.",
     ],
-    image: "/photos/film-24-25/01.jpg",
+    image: "/photos/analog/people/03.jpg", // TEMPORARY until the bio photo arrives
   },
 
   /**
-   * Contact info shown on the /contact page and /bio page.
+   * Contact info shown on the /bio page.
    * Instagram handle without the @.
    */
   contact: {
@@ -80,11 +94,12 @@ export const siteConfig = {
    * Hero slideshow images. Order matters — they cycle in sequence.
    */
   heroImages: [
-    "/photos/spaces/01.jpg",
-    "/photos/film-24-25/01.jpg",
-    "/photos/spaces/10.jpg",
-    "/photos/film-24-25/15.jpg",
-    "/photos/spaces/20.jpg",
+    // TEMPORARY: placeholders from Analog until the homepage album arrives
+    "/photos/analog/places/06.jpg",
+    "/photos/analog/architecture/01.jpg",
+    "/photos/analog/things/02.jpg",
+    "/photos/analog/people/01.jpg",
+    "/photos/analog/places/03.jpg",
   ],
 
   heroVideo: null as string | null,
@@ -99,58 +114,30 @@ export const siteConfig = {
       id: "analog",
       title: "Analog",
       shoots: [
+        // Photo order matches the Lightroom albums (custom sort).
         {
-          id: "street",
-          title: "Street",
-          coverImage: "/photos/film-24-25/02.jpg",
-          photos: photos(
-            [2, 3, 4, 5, 6, 7, 8].map(
-              (n) => `/photos/film-24-25/${String(n).padStart(2, "0")}.jpg`
-            ),
-            ["New York, NY", "35mm — Kodak Tri-X 400", "Manhattan", "", "Brooklyn", "35mm — Ilford HP5", "Chinatown"]
-          ),
+          id: "people",
+          title: "People",
+          coverImage: "/photos/analog/people/01.jpg",
+          photos: photos(folder("analog/people", 8)),
         },
         {
-          id: "portraits-film",
-          title: "Portraits",
-          coverImage: "/photos/film-24-25/10.jpg",
-          photos: photos(
-            [10, 11, 12, 13, 14, 15].map(
-              (n) => `/photos/film-24-25/${String(n).padStart(2, "0")}.jpg`
-            )
-          ),
+          id: "places",
+          title: "Places",
+          coverImage: "/photos/analog/places/01.jpg",
+          photos: photos(folder("analog/places", 10)),
+        },
+        {
+          id: "things",
+          title: "Things",
+          coverImage: "/photos/analog/things/01.jpg",
+          photos: photos(folder("analog/things", 8)),
         },
         {
           id: "architecture",
           title: "Architecture",
-          parent: "Spaces",
-          coverImage: "/photos/spaces/01.jpg",
-          photos: photos(
-            Array.from({ length: 81 }, (_, i) =>
-              `/photos/spaces/${String(i + 1).padStart(2, "0")}.jpg`
-            )
-          ),
-        },
-        {
-          id: "nature-film",
-          title: "Nature",
-          parent: "Spaces",
-          coverImage: "/photos/spaces/15.jpg",
-          photos: photos(
-            [15, 25, 35, 45, 55, 65, 75].map(
-              (n) => `/photos/spaces/${String(n).padStart(2, "0")}.jpg`
-            )
-          ),
-        },
-        {
-          id: "still-constructed",
-          title: "Still / Constructed",
-          coverImage: "/photos/film-24-25/20.jpg",
-          photos: photos(
-            [20, 21, 22, 23, 24, 25].map(
-              (n) => `/photos/film-24-25/${String(n).padStart(2, "0")}.jpg`
-            )
-          ),
+          coverImage: "/photos/analog/architecture/01.jpg",
+          photos: photos(folder("analog/architecture", 16)),
         },
       ],
     },
@@ -158,45 +145,12 @@ export const siteConfig = {
       id: "digital",
       title: "Digital",
       shoots: [
+        // TODO: replace with the Live Music album; add Projects when its album arrives
         {
           id: "live-music",
           title: "Live Music",
           coverImage: "/photos/live-music/whitewater-11-29-24/01.jpg",
-          photos: photos(
-            Array.from({ length: 39 }, (_, i) =>
-              `/photos/live-music/whitewater-11-29-24/${String(i + 1).padStart(2, "0")}.jpg`
-            )
-          ),
-        },
-        {
-          id: "portraits-digital",
-          title: "Portraits",
-          coverImage: "/photos/portraits-digital/01.jpg",
-          photos: photos(
-            Array.from({ length: 14 }, (_, i) =>
-              `/photos/portraits-digital/${String(i + 1).padStart(2, "0")}.jpg`
-            )
-          ),
-        },
-        {
-          id: "nature",
-          title: "Nature",
-          coverImage: "/photos/spaces/15.jpg",
-          photos: photos(
-            [15, 25, 35, 45, 55].map(
-              (n) => `/photos/spaces/${String(n).padStart(2, "0")}.jpg`
-            )
-          ),
-        },
-        {
-          id: "projects",
-          title: "Projects",
-          coverImage: "/photos/spaces/50.jpg",
-          photos: photos(
-            [50, 60, 70].map(
-              (n) => `/photos/spaces/${String(n).padStart(2, "0")}.jpg`
-            )
-          ),
+          photos: photos(folder("live-music/whitewater-11-29-24", 39)),
         },
       ],
     },
@@ -211,6 +165,11 @@ export type Photo = {
   src: string;
   caption: string;
   aspect: PhotoAspect;
+  /** Pixel dimensions of the file, from photo-meta.json. */
+  width: number;
+  height: number;
+  /** width / height */
+  ratio: number;
 };
 
 export type Shoot = {
@@ -218,8 +177,6 @@ export type Shoot = {
   title: string;
   coverImage: string;
   photos: Photo[];
-  /** Optional parent category name — used for subheadings (e.g. "Spaces"). */
-  parent?: string;
 };
 
 export type Group = {
