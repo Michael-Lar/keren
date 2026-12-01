@@ -29,16 +29,16 @@ const lora = Lora({
   display: "swap",
 });
 
-const siteTitle = `${siteConfig.name} — ${siteConfig.tagline}`;
+const siteTitle = `${siteConfig.name} | ${siteConfig.tagline}`;
 
 export const metadata: Metadata = {
   // Pages set just their own name ("Analog"); the template adds the site name.
-  title: { default: siteTitle, template: `%s — ${siteConfig.name}` },
+  title: { default: siteTitle, template: `%s | ${siteConfig.name}` },
   description: siteConfig.bio.paragraphs[0],
   openGraph: {
     title: siteTitle,
     description: siteConfig.bio.paragraphs[0],
-    images: [siteConfig.heroImages[0]],
+    images: [siteConfig.shareImage],
   },
 };
 

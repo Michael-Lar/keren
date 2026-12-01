@@ -92,16 +92,10 @@ export const siteConfig = {
   },
 
   /**
-   * Hero slideshow images. Order matters — they cycle in sequence.
+   * Image shown when the site is shared (link previews). The homepage
+   * slideshow itself draws randomly from every Analog photo; see getHeroPhotos().
    */
-  heroImages: [
-    // TEMPORARY: placeholders from Analog until the homepage album arrives
-    photoAt("analog/places", 6),
-    photoAt("analog/architecture", 1),
-    photoAt("analog/things", 2),
-    photoAt("analog/people", 1),
-    photoAt("analog/places", 3),
-  ],
+  shareImage: photoAt("analog/places", 6),
 
   /**
    * ============================================================
@@ -199,4 +193,9 @@ export function getShootById(shootId: string): Shoot | undefined {
 /** Find the group that contains a shoot. */
 export function getGroupForShoot(shootId: string): Group | undefined {
   return siteConfig.groups.find((g) => g.shoots.some((s) => s.id === shootId));
+}
+
+/** Homepage slideshow pool: every photo in the Analog group (shuffled per visit by Hero). */
+export function getHeroPhotos(): Photo[] {
+  return siteConfig.groups.find((g) => g.id === "analog")?.shoots.flatMap((s) => s.photos) ?? [];
 }

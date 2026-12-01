@@ -12,7 +12,7 @@ npm run lint       # ESLint
 ## Structure
 
 ```
-/                    Full-screen hero slideshow
+/                    Full-screen slideshow: random Analog photos, new order each visit
 /analog              2×2 tiles: People · Places · Things · Architecture
 /digital             Square tiles: Live Music · Projects
 /shoot/[shootId]     Photo grid + full-screen lightbox for one category

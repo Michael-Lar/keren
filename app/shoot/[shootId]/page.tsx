@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
   const { shootId } = await params;
   const shoot = getShootById(shootId);
   const group = getGroupForShoot(shootId);
-  return shoot && group ? { title: `${shoot.title} — ${group.title}` } : {};
+  return shoot && group ? { title: `${shoot.title} · ${group.title}` } : {};
 }
 
 export default async function ShootPage({ params }: Props) {
