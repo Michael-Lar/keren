@@ -1,0 +1,10 @@
+# Never upload: full-resolution originals (gitignored, ~1.8 GB), local secrets, build output
+CORE STUDIO 4 - ARCHITECTURE PROJECT/
+FILM 24_25/
+DIGITAL - PORTRAITS/
+Whitewater - 11.29.24 - @k.sdrkl/
+node_modules
+.next
+.env*
+.vercel
+*.tsbuildinfo
