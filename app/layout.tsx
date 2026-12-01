@@ -3,6 +3,7 @@ import { Cormorant_Garamond, DM_Mono, Lora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import { pageMeta, structuredData } from "@/lib/seo";
 import { siteConfig, getShootGroups } from "@/content/portfolio.config";
@@ -60,7 +61,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
         <MotionProvider>
           <Nav name={siteConfig.name} shootGroups={getShootGroups()} />
-          <div className="page-wrapper">{children}</div>
+          <div className="page-wrapper">
+            {children}
+            <Footer text={`© ${siteConfig.name} ${siteConfig.copyrightYear}`} />
+          </div>
         </MotionProvider>
         {/* Vercel Web Analytics: cookie-free visit counts (enable it in the Vercel project's Analytics tab) */}
         <Analytics />

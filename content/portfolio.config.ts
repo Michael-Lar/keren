@@ -85,10 +85,13 @@ export const siteConfig = {
   bio: {
     paragraphs: [
       "Keren Lifschitz is an Israeli-American artist based in New York City, frequently returning to her other homes in Los Angeles, California, and Israel. She holds a BFA in Photography from Parsons School of Design and a BA in Psychology from The New School; and is currently pursuing a PhD in Psychology.",
-      "Her artistic practice is rooted in documentary photography, with occasional explorations into experimental approaches to image-making and post-production processes.",
+      "Her artistic practice is rooted in documentary photography, with occasional explorations into experimental post-production processes and approaches to image-making. Given her psychological background, certain concepts may, mostly subconsciously, find their way interwoven throughout her imagery. Much of her work investigates themes close to her such as place, remembrance, and family. At the same time, she is also drawn to moments in which she is a stranger acting as witness. Her approach to photography is largely instinctive, guided by curiosity and a desire to document what she finds interesting, whether deeply personal or entirely unfamiliar.",
     ],
     image: photoAt("bio", 1),
   },
+
+  /** Year in the copyright line at the bottom of every page except the homepage. */
+  copyrightYear: 2026,
 
   /**
    * Contact info shown on the /bio page.

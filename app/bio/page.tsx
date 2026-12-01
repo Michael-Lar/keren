@@ -10,8 +10,6 @@ export const metadata = pageMeta({
 
 export default function BioPage() {
   const { name, bio, contact } = siteConfig;
-  const [firstName, ...rest] = name.split(" ");
-
   return (
     <main className="page">
       <div className="bio-grid">
@@ -27,9 +25,7 @@ export default function BioPage() {
         </div>
 
         <div>
-          <h1 className="page-title bio-title">
-            <em>{firstName}</em> {rest.join(" ")}
-          </h1>
+          <h1 className="page-title bio-title">{name}</h1>
 
           <div className="prose">
             {bio.paragraphs.map((para) => (

@@ -102,8 +102,22 @@ img {
    PAGE SHELL
    ============================================================ */
 
+/* Column so the footer sits at the bottom of the screen on short pages */
 .page-wrapper {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page-wrapper > .page-enter {
+  flex: 1;
+}
+
+/* Copyright line, bottom left, lined up with the page column */
+.site-footer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 2rem;
 }
 
 /* Every page fades in on navigation (app/template.tsx remounts per route) */
