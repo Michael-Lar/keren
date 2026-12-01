@@ -195,6 +195,39 @@ img {
   transform: translateX(-3px);
 }
 
+/* "Next  Places →" at the bottom right of a gallery (components/NextLink.tsx) */
+.next-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  width: fit-content;
+  margin: clamp(3.5rem, 7vw, 6rem) 0 0 auto;
+}
+.next-link-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--light);
+  transition: color var(--dur-fast) ease;
+}
+.next-link-title span {
+  font-style: normal;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.next-link:hover .next-link-title {
+  color: var(--white);
+}
+.next-link:hover .next-link-title span {
+  transform: translateX(4px);
+}
+
 /* ============================================================
    IMAGES — fade in once loaded (components/FadeImage.tsx)
    ============================================================ */

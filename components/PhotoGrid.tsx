@@ -79,8 +79,10 @@ export default function PhotoGrid({ photos, layout }: PhotoGridProps) {
     </AnimatePresence>
   );
 
-  // All-landscape shoots use a simple 2-col uniform grid
-  if (!layout?.soloLandscapes && photos.every((p) => p.aspect === "4:3")) {
+  // All-landscape shoots use a simple 2-col uniform grid (a single photo uses the full width instead)
+  const uniform =
+    photos.length > 1 && !layout?.soloLandscapes && !layout?.rows && photos.every((p) => p.aspect === "4:3");
+  if (uniform) {
     return (
       <>
         <div className="photo-grid-uniform">

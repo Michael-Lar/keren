@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { findShoot, getAllShoots, siteConfig } from "@/content/portfolio.config";
+import { findShoot, getAllShoots, getNextShoot, siteConfig } from "@/content/portfolio.config";
 import BackLink from "@/components/BackLink";
+import NextLink from "@/components/NextLink";
 import PhotoGrid from "@/components/PhotoGrid";
 import { pageMeta } from "@/lib/seo";
 
@@ -37,6 +38,7 @@ export default async function ShootPage({ params }: Props) {
     ? { href: `/${group.id}/${collection.id}`, label: collection.title }
     : { href: `/${group.id}`, label: group.title };
   const count = shoot.photos.length;
+  const next = getNextShoot(shoot.id);
 
   return (
     <main className="page">
@@ -53,6 +55,7 @@ export default async function ShootPage({ params }: Props) {
           {shoot.link.label}
         </a>
       )}
+      {next && <NextLink href={`/shoot/${next.id}`} title={next.title} />}
     </main>
   );
 }

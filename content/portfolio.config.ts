@@ -286,6 +286,16 @@ export function getAllShoots(): Shoot[] {
   return GROUPS.flatMap(groupShoots);
 }
 
+/**
+ * The gallery after this one, in menu order (Analog, then Digital), for the
+ * "Next" link at the bottom of each shoot page. The last one wraps to the first.
+ */
+export function getNextShoot(shootId: string): Shoot | undefined {
+  const all = getAllShoots();
+  const i = all.findIndex((s) => s.id === shootId);
+  return i === -1 || all.length < 2 ? undefined : all[(i + 1) % all.length];
+}
+
 /** Every collection, with its group. */
 export function getAllCollections(): { group: Group; collection: Collection }[] {
   return GROUPS.flatMap((group) =>
