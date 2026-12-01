@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Mono, Lora } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 import Nav from "@/components/Nav";
 import MotionProvider from "@/components/MotionProvider";
@@ -36,6 +37,9 @@ export const metadata: Metadata = {
   ...pageMeta({ description: siteConfig.description, path: "/" }),
 };
 
+/** Phone browsers tint their toolbar to match the site's background. */
+export const viewport: Viewport = { themeColor: "#111111" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -58,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav name={siteConfig.name} shootGroups={getShootGroups()} />
           <div className="page-wrapper">{children}</div>
         </MotionProvider>
+        {/* Vercel Web Analytics: cookie-free visit counts (enable it in the Vercel project's Analytics tab) */}
+        <Analytics />
       </body>
     </html>
   );

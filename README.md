@@ -89,6 +89,12 @@ Photos are never cropped. Each row is sized so its photos share one height:
 - `lib/seo.ts` builds each page's metadata and the schema.org data describing Keren as a photographer.
 - `www.kerenlifschitz.com` permanently redirects to `kerenlifschitz.com` (next.config.ts).
 
+## Analytics
+
+Vercel Web Analytics (`<Analytics />` in app/layout.tsx): cookie-free, so no consent banner.
+Views appear in the Vercel project's **Analytics** tab. Opening a photo changes the URL
+(`?photo=3`), so individual photo views are counted too.
+
 ## Motion
 
 One easing curve (`--ease-out` / `EASE_OUT`) everywhere. Pages fade in on navigation

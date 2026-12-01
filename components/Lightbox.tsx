@@ -12,6 +12,8 @@ import Zoomable from "./Zoomable";
 interface LightboxProps {
   photos: Photo[];
   initialIndex: number;
+  /** Called when the visible photo changes (PhotoGrid mirrors it into the URL). */
+  onIndexChange?: (index: number) => void;
   onClose: () => void;
 }
 
@@ -26,7 +28,7 @@ const SWIPE_THRESHOLD = 50;
  * in the direction of travel. The previous and next photos are loaded ahead
  * of time so navigation never shows an empty frame.
  */
-export default function Lightbox({ photos, initialIndex, onClose }: LightboxProps) {
+export default function Lightbox({ photos, initialIndex, onIndexChange, onClose }: LightboxProps) {
   const [index, setIndex] = useState(initialIndex);
   const [direction, setDirection] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -40,10 +42,12 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
 
   const go = useCallback(
     (to: number, dir: number) => {
+      const next = (to + count) % count;
       setDirection(dir);
-      setIndex((to + count) % count);
+      setIndex(next);
+      onIndexChange?.(next);
     },
-    [count]
+    [count, onIndexChange]
   );
   const goNext = useCallback(() => go(index + 1, 1), [go, index]);
   const goPrev = useCallback(() => go(index - 1, -1), [go, index]);
@@ -139,15 +143,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
           }
           setTouchStart(null);
         }}
-        style={{
-          flex: 1,
-          minHeight: 0,
-          position: "relative",
-          display: "grid",
-          placeItems: "center",
-          padding: "5rem 4rem 1rem",
-          overflow: "hidden", // a zoomed photo stays inside the photo area
-        }}
+        className="lightbox-stage"
       >
         {/* Outgoing and incoming photos share one grid cell, so they crossfade in place */}
         <AnimatePresence initial={false} custom={direction}>
@@ -171,16 +167,10 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
                 alt={photo.caption || `Photo ${index + 1}`}
                 width={photo.width}
                 height={photo.height}
-                sizes="88vw"
+                sizes="(max-width: 767px) 100vw, 88vw"
                 quality={85}
                 preload
-                style={{
-                  maxHeight: "calc(100vh - 220px)",
-                  maxWidth: "88vw",
-                  width: "auto",
-                  height: "auto",
-                  objectFit: "contain",
-                }}
+                className="lightbox-img"
                 draggable={false}
               />
             </Zoomable>
@@ -188,20 +178,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
         </AnimatePresence>
 
         {photo.caption && (
-          <p
-            style={{
-              position: "absolute",
-              bottom: "1.25rem",
-              left: "4rem",
-              maxWidth: "480px",
-              fontFamily: "var(--font-mono)",
-              fontSize: "14px",
-              letterSpacing: "0.03em",
-              lineHeight: 1.5,
-              color: "var(--silver)",
-              pointerEvents: "none",
-            }}
-          >
+          <p className="lightbox-caption">
             {photo.caption}
           </p>
         )}
@@ -209,7 +186,15 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
         {/* Warm the cache for the photos either side */}
         <div aria-hidden="true" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
           {neighbors.map((n) => (
-            <Image key={n.src} src={n.src} alt="" width={n.width} height={n.height} sizes="88vw" quality={85} />
+            <Image
+              key={n.src}
+              src={n.src}
+              alt=""
+              width={n.width}
+              height={n.height}
+              sizes="(max-width: 767px) 100vw, 88vw"
+              quality={85}
+            />
           ))}
         </div>
       </div>
@@ -218,7 +203,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
       {count > 1 && (
         <div
           onClick={(e) => e.stopPropagation()}
-          style={{ flexShrink: 0, padding: "1rem 2rem 1.5rem", borderTop: "1px solid var(--mid)" }}
+          className="lightbox-strip"
         >
           <div
             className="thumbnail-strip-scroll"
@@ -258,7 +243,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
 function ArrowButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
   return (
     <button
-      className="icon-btn"
+      className="icon-btn lightbox-arrow"
       onClick={(e) => {
         e.stopPropagation();
         onClick();

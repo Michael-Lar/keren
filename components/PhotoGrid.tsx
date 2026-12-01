@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { AnimatePresence } from "framer-motion";
 import { type Photo, type PhotoLayout } from "@/content/portfolio.config";
 import { buildRows } from "@/lib/photo-layout";
 import Lightbox from "./Lightbox";
 import FadeImage from "./FadeImage";
+import { usePhotoInUrl } from "./usePhotoInUrl";
 
 interface PhotoGridProps {
   photos: Photo[];
@@ -68,12 +69,12 @@ function GridPhoto({ photo, index, sizes, style, onOpen }: GridPhotoProps) {
 }
 
 export default function PhotoGrid({ photos, layout }: PhotoGridProps) {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const { index: lightboxIndex, open, show, close } = usePhotoInUrl(photos.length);
 
   const lightbox = (
     <AnimatePresence>
       {lightboxIndex !== null && (
-        <Lightbox photos={photos} initialIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />
+        <Lightbox photos={photos} initialIndex={lightboxIndex} onIndexChange={show} onClose={close} />
       )}
     </AnimatePresence>
   );
@@ -89,7 +90,7 @@ export default function PhotoGrid({ photos, layout }: PhotoGridProps) {
               photo={photo}
               index={index}
               sizes={sizesFor(0.5, 479)}
-              onOpen={setLightboxIndex}
+              onOpen={open}
             />
           ))}
         </div>
@@ -121,7 +122,7 @@ export default function PhotoGrid({ photos, layout }: PhotoGridProps) {
                   sizes={sizesFor(photo.ratio / rowRatio, 599)}
                   // Width share = aspect ratio, so every photo in a row is the same height
                   style={{ "--ratio": photo.ratio } as CSSProperties}
-                  onOpen={setLightboxIndex}
+                  onOpen={open}
                 />
               ))}
             </div>

@@ -32,6 +32,8 @@
   /* Layout */
   --gutter: 24px;
   --tile-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  /* Space between photos in a gallery */
+  --photo-gap: clamp(6px, 0.85vw, 12px); /* ~12px on desktop, 6px on phones */
 }
 
 @media (min-width: 768px) {
@@ -271,18 +273,21 @@ img {
 /* ============================================================
    PHOTO GRID — shoot page (components/PhotoGrid.tsx)
    Row-packing: each cell's flex-grow is its aspect ratio (--ratio),
-   so photos in a row share one height. No cropping, no gaps.
+   so photos in a row share one height. No cropping; --photo-gap between.
    Phones: rows stack and every photo is full width.
    ============================================================ */
 
 .photo-grid {
   display: flex;
   flex-direction: column;
+  gap: var(--photo-gap);
 }
 
+/* Gaps are taken off first, and the rest is shared by aspect ratio, so a row keeps one height */
 .photo-row {
   display: flex;
   align-items: flex-start;
+  gap: var(--photo-gap);
   line-height: 0;
   font-size: 0;
 }
@@ -308,6 +313,7 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   align-items: start;
+  gap: var(--photo-gap);
 }
 
 @media (max-width: 479px) {
@@ -339,6 +345,66 @@ img {
 /* ============================================================
    LIGHTBOX (components/Lightbox.tsx)
    ============================================================ */
+
+/* Photo area: centered, clips a zoomed photo to itself */
+.lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 5rem 4rem 1rem;
+  overflow: hidden;
+}
+
+.lightbox-img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 8rem);
+  max-height: calc(100svh - 220px);
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 4rem;
+  max-width: 480px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--silver);
+  pointer-events: none;
+}
+
+.lightbox-strip {
+  flex-shrink: 0;
+  padding: 1rem 2rem 1.5rem;
+  border-top: 1px solid var(--mid);
+}
+
+/* Phones: photo edge to edge, swipe instead of arrows, room for the home indicator */
+@media (max-width: 767px) {
+  .lightbox-stage {
+    padding: 4rem 0 0.75rem;
+  }
+  .lightbox-img {
+    max-width: 100vw;
+    max-height: calc(100svh - 190px);
+  }
+  .lightbox-caption {
+    left: 1rem;
+    right: 1rem;
+    font-size: 12px;
+  }
+  .lightbox-strip {
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .lightbox-arrow {
+    display: none;
+  }
+}
 
 .icon-btn {
   background: none;
