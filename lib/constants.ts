@@ -7,7 +7,6 @@
 export const Z = {
   navOverlay: 999,
   nav: 1000,
-  grain: 9998,
   lightbox: 9999,
 } as const;
 

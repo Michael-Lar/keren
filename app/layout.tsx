@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Mono, Lora } from "next/font/google";
 import "@/styles/globals.css";
 import Nav from "@/components/Nav";
-import GrainOverlay from "@/components/GrainOverlay";
 import MotionProvider from "@/components/MotionProvider";
 import { pageMeta, structuredData } from "@/lib/seo";
 import { siteConfig, getShootGroups } from "@/content/portfolio.config";
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`.fade-image { opacity: 1 !important; }`}</style>
         </noscript>
         <MotionProvider>
-          <GrainOverlay />
           <Nav name={siteConfig.name} shootGroups={getShootGroups()} />
           <div className="page-wrapper">{children}</div>
         </MotionProvider>
