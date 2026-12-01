@@ -184,7 +184,7 @@ export const siteConfig = {
             },
             {
               id: "sometimes-not-often",
-              title: "Sometimes, Not Often",
+              title: "Sometimes Not Often",
               coverImage: photoAt("digital/projects/sometimes-not-often", 1),
               photos: album("digital/projects/sometimes-not-often"),
               link: { href: "https://sometimesnotoften.com/", label: "sometimesnotoften.com" },

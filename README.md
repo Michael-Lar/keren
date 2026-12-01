@@ -19,7 +19,7 @@ pushing to GitHub does not deploy.
 /                    Full-screen slideshow: random Analog photos, new order each visit
 /analog              2×2 tiles: People · Places · Things · Architecture
 /digital             Wide tiles: Live Music, Projects
-/digital/projects    Wide tiles: Perception, KSDRKL, Sometimes, Not Often
+/digital/projects    Wide tiles: Perception, KSDRKL, Sometimes Not Often
 /shoot/[shootId]     Photo grid + full-screen lightbox for one category
 /bio                 Portrait, bio text, email + Instagram
 ```
