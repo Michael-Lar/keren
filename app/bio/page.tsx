@@ -1,7 +1,12 @@
-import { siteConfig } from "@/content/portfolio.config";
+import { siteConfig, getPhotoBlur } from "@/content/portfolio.config";
 import FadeImage from "@/components/FadeImage";
+import { firstSentence, pageMeta } from "@/lib/seo";
 
-export const metadata = { title: "Bio" };
+export const metadata = pageMeta({
+  title: "Bio",
+  description: firstSentence(siteConfig.bio.paragraphs[0]),
+  path: "/bio",
+});
 
 export default function BioPage() {
   const { name, bio, contact } = siteConfig;
@@ -10,7 +15,7 @@ export default function BioPage() {
   return (
     <main className="page">
       <div className="bio-grid">
-        <div className="bio-portrait">
+        <div className="bio-portrait" style={{ backgroundImage: `url("${getPhotoBlur(bio.image)}")` }}>
           <FadeImage
             src={bio.image}
             alt={name}

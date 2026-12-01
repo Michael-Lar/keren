@@ -1,6 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // One address for search engines: www.kerenlifschitz.com → kerenlifschitz.com
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.kerenlifschitz.com" }],
+        destination: "https://kerenlifschitz.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     formats: ["image/webp"],
     // 2048 = the source photos' long edge, so full-screen views on retina screens stay sharp

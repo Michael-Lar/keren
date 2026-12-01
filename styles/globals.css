@@ -207,12 +207,20 @@ img {
   }
 }
 
+/* Photo containers: charcoal, then the blurred preview (inline background-image), then the photo */
+.tile,
+.photo-cell,
+.bio-portrait {
+  background-color: var(--charcoal);
+  background-size: cover;
+  background-position: center;
+}
+
 .tile {
   position: relative;
   display: block;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background-color: var(--charcoal);
   animation: rise-in 0.9s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 90ms + 120ms);
 }
@@ -283,7 +291,6 @@ img {
   flex: var(--ratio, 1) 1 0%;
   min-width: 0;
   cursor: pointer;
-  background-color: var(--charcoal);
 }
 
 @media (max-width: 599px) {
@@ -396,7 +403,6 @@ img {
   position: relative;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  background-color: var(--charcoal);
 }
 
 .bio-portrait .fade-image {

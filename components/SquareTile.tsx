@@ -7,12 +7,18 @@ interface SquareTileProps {
   coverImage: string;
   /** Position in the grid — staggers the entrance animation. */
   index: number;
+  /** Blurred preview shown until the cover loads. */
+  blur?: string;
 }
 
 /** Square cover tile: zooms slightly on hover, title bottom-left. Styles: .tile in globals.css. */
-export default function SquareTile({ title, href, coverImage, index }: SquareTileProps) {
+export default function SquareTile({ title, href, coverImage, index, blur }: SquareTileProps) {
   return (
-    <Link href={href} className="tile" style={{ "--i": index } as React.CSSProperties}>
+    <Link
+      href={href}
+      className="tile"
+      style={{ "--i": index, backgroundImage: blur && `url("${blur}")` } as React.CSSProperties}
+    >
       <FadeImage
         src={coverImage}
         alt={title}

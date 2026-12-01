@@ -19,7 +19,7 @@ import photoMetaRaw from "./photo-meta.json";
 
 export type PhotoAspect = "3:4" | "4:3" | "1:1";
 
-type _Meta = { src: string; width: number; height: number; aspect: PhotoAspect };
+type _Meta = { src: string; width: number; height: number; aspect: PhotoAspect; blur: string };
 
 const _meta = photoMetaRaw as _Meta[];
 
@@ -42,6 +42,7 @@ function album(dir: string): Photo[] {
     width: m.width,
     height: m.height,
     ratio: m.width / m.height,
+    blur: m.blur,
   }));
 }
 
@@ -64,6 +65,13 @@ export const siteConfig = {
    * page and large in the hero. The nav name always links home.
    */
   name: "Keren Lifschitz",
+
+  /** Live address. Used for canonical links, the sitemap and link previews. */
+  url: "https://kerenlifschitz.com",
+
+  /** Search-result summary for the homepage (aim for under ~160 characters). */
+  description:
+    "Photography by Keren Lifschitz, an Israeli-American artist in New York City. Documentary work on film and digital: people, places, architecture, live music.",
 
   /**
    * Short descriptor shown below your name in the hero,
@@ -107,7 +115,7 @@ export const siteConfig = {
       id: "analog",
       title: "Analog",
       shoots: [
-        // Photo order matches the Lightroom albums (custom sort).
+        // Synced from Lightroom (content/lightroom-albums.json): `npm run sync`
         {
           id: "people",
           title: "People",
@@ -138,12 +146,12 @@ export const siteConfig = {
       id: "digital",
       title: "Digital",
       shoots: [
-        // TODO: replace with the Live Music album; add Projects when its album arrives
+        // TODO: add Projects when its album arrives
         {
           id: "live-music",
           title: "Live Music",
-          coverImage: photoAt("live-music/whitewater-11-29-24", 1),
-          photos: album("live-music/whitewater-11-29-24"),
+          coverImage: photoAt("digital/live-music", 1),
+          photos: album("digital/live-music"),
         },
       ],
     },
@@ -163,6 +171,8 @@ export type Photo = {
   height: number;
   /** width / height */
   ratio: number;
+  /** Blurred preview (data URL) shown while the photo loads. */
+  blur: string;
 };
 
 export type Shoot = {
@@ -198,4 +208,14 @@ export function getGroupForShoot(shootId: string): Group | undefined {
 /** Homepage slideshow pool: every photo in the Analog group (shuffled per visit by Hero). */
 export function getHeroPhotos(): Photo[] {
   return siteConfig.groups.find((g) => g.id === "analog")?.shoots.flatMap((s) => s.photos) ?? [];
+}
+
+/** Blurred loading preview for any photo path (e.g. a cover image), or undefined. */
+export function getPhotoBlur(src: string): string | undefined {
+  return _meta.find((m) => m.src === src)?.blur;
+}
+
+/** Shoot id → group id, e.g. { people: "analog" }. Lets the Nav mark the current section. */
+export function getShootGroups(): Record<string, string> {
+  return Object.fromEntries(siteConfig.groups.flatMap((g) => g.shoots.map((s) => [s.id, g.id])));
 }

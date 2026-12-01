@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { EASE_OUT, Z } from "@/lib/constants";
 import { type Photo } from "@/content/portfolio.config";
 import FadeImage from "./FadeImage";
+import Zoomable from "./Zoomable";
 
 interface LightboxProps {
   photos: Photo[];
@@ -20,7 +21,8 @@ const SWIPE_THRESHOLD = 50;
 /**
  * Lightbox — full-screen viewer with a thumbnail strip (Vivian Maier style).
  *
- * Arrows / keyboard / swipe to navigate; photos crossfade with a slight drift
+ * Arrows / keyboard / swipe to navigate; pinch, double-tap or double-click to
+ * zoom (see Zoomable). Photos crossfade with a slight drift
  * in the direction of travel. The previous and next photos are loaded ahead
  * of time so navigation never shows an empty frame.
  */
@@ -28,6 +30,8 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
   const [index, setIndex] = useState(initialIndex);
   const [direction, setDirection] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  /** While zoomed in, swipes pan the photo instead of changing it. */
+  const [zoomed, setZoomed] = useState(false);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -96,7 +100,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
       }}
       onClick={onClose}
     >
-      <div className="label" style={{ position: "absolute", top: "1.6rem", right: "4rem", pointerEvents: "none" }}>
+      <div className="label" style={{ position: "absolute", top: "1.6rem", right: "4rem", pointerEvents: "none", zIndex: 1 }}>
         {index + 1} / {count}
       </div>
 
@@ -122,9 +126,12 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
       {/* Main photo */}
       <div
         onClick={(e) => e.stopPropagation()}
-        onTouchStart={(e) => setTouchStart(e.touches[0].clientX)}
+        onTouchStart={(e) => {
+          // A second finger means a pinch, not a swipe
+          setTouchStart(zoomed || e.touches.length > 1 ? null : e.touches[0].clientX);
+        }}
         onTouchEnd={(e) => {
-          if (touchStart === null) return;
+          if (touchStart === null || zoomed) return;
           const diff = touchStart - e.changedTouches[0].clientX;
           if (Math.abs(diff) > SWIPE_THRESHOLD) {
             if (diff > 0) goNext();
@@ -139,6 +146,7 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
           display: "grid",
           placeItems: "center",
           padding: "5rem 4rem 1rem",
+          overflow: "hidden", // a zoomed photo stays inside the photo area
         }}
       >
         {/* Outgoing and incoming photos share one grid cell, so they crossfade in place */}
@@ -157,22 +165,25 @@ export default function Lightbox({ photos, initialIndex, onClose }: LightboxProp
             transition={{ duration: 0.45, ease: EASE_OUT }}
             style={{ gridArea: "1 / 1" }}
           >
-            <FadeImage
-              src={photo.src}
-              alt={photo.caption || `Photo ${index + 1}`}
-              width={photo.width}
-              height={photo.height}
-              sizes="88vw"
-              quality={85}
-              preload
-              style={{
-                maxHeight: "calc(100vh - 220px)",
-                maxWidth: "88vw",
-                width: "auto",
-                height: "auto",
-                objectFit: "contain",
-              }}
-            />
+            <Zoomable onZoomChange={setZoomed}>
+              <FadeImage
+                src={photo.src}
+                alt={photo.caption || `Photo ${index + 1}`}
+                width={photo.width}
+                height={photo.height}
+                sizes="88vw"
+                quality={85}
+                preload
+                style={{
+                  maxHeight: "calc(100vh - 220px)",
+                  maxWidth: "88vw",
+                  width: "auto",
+                  height: "auto",
+                  objectFit: "contain",
+                }}
+                draggable={false}
+              />
+            </Zoomable>
           </motion.div>
         </AnimatePresence>
 

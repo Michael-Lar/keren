@@ -85,7 +85,8 @@ function GridPhoto({ photo, index, sizes, style, onOpen }: GridPhotoProps) {
   return (
     <div
       className="photo-cell"
-      style={style}
+      // Blurred preview sits behind the photo until it fades in
+      style={{ ...style, backgroundImage: `url("${photo.blur}")` }}
       role="button"
       tabIndex={0}
       aria-label={`Open ${label}`}

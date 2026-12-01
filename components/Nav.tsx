@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { siteConfig, getGroupForShoot } from "@/content/portfolio.config";
 import { EASE_OUT, Z } from "@/lib/constants";
 
 const NAV_LINKS = [
@@ -14,11 +13,11 @@ const NAV_LINKS = [
 ];
 
 /** Which top-level section the current URL belongs to (shoot pages count as their group). */
-function activeSection(pathname: string): string | null {
+function activeSection(pathname: string, shootGroups: Record<string, string>): string | null {
   const shoot = pathname.match(/^\/shoot\/([^/]+)/);
   if (shoot) {
-    const group = getGroupForShoot(shoot[1]);
-    return group ? `/${group.id}` : null;
+    const group = shootGroups[shoot[1]];
+    return group ? `/${group}` : null;
   }
   return NAV_LINKS.find((l) => pathname.startsWith(l.href))?.href ?? null;
 }
@@ -28,9 +27,15 @@ function activeSection(pathname: string): string | null {
  * Left: name (links home). Right: section links, current one underlined.
  * Mobile: hamburger → full-screen overlay.
  */
-export default function Nav() {
+interface NavProps {
+  name: string;
+  /** Shoot id → group id (from getShootGroups), passed in so the config stays server-side. */
+  shootGroups: Record<string, string>;
+}
+
+export default function Nav({ name, shootGroups }: NavProps) {
   const pathname = usePathname();
-  const active = activeSection(pathname);
+  const active = activeSection(pathname, shootGroups);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // While the mobile menu is open: lock page scroll, close on Escape
@@ -71,7 +76,7 @@ export default function Nav() {
             textShadow,
           }}
         >
-          {siteConfig.name}
+          {name}
         </Link>
 
         {/* Desktop links */}

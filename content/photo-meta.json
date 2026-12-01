@@ -3,492 +3,406 @@
     "src": "/photos/analog/architecture/01-59351d0e.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAUG%2F8QAHBABAAEFAQEAAAAAAAAAAAAAAQACAwQRITFB%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAM5g5DZtAbBdc%2B8ZJquBWmvGIgf%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/02-a3f74bcb.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAX%2FxAAcEAACAgIDAAAAAAAAAAAAAAABAgADIUEEBRH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AldnyVtucoc%2B63Eh3swYEMQc7iB%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/03-016ecd4a.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAEG%2F8QAHhAAAQQCAwEAAAAAAAAAAAAAAQACAxIRQQQhMWH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AsrBOxueLG2Ik4cCPmkWelc6lrGxPue9Ig%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/04-a281095d.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAT%2FxAAdEAABAwUBAAAAAAAAAAAAAAABAAIRAwQSMVEh%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAJmRlL5xHpjisFe7IltTFp00DQ4iIP%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/05-2406d3d3.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAHhAAAQMEAwAAAAAAAAAAAAAAAAECAxESEzEyQVH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AllhlqrlTfYMzG91vJd%2BgD%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/06-ecbb388e.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF%2F8QAHRAAAgIDAAMAAAAAAAAAAAAAAQIAEQMEBSFhsf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCtwdMaQzLntrFUPP2Jl5ncc8kMwJo2D7iB%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/07-7892027a.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAX%2FxAAeEAABAwQDAAAAAAAAAAAAAAABAAIDERIhMRNSof%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCtFAbi2N5brLSaOrnRTik6DxEQf%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/08-d0dbde71.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAME%2F8QAHRAAAgEEAwAAAAAAAAAAAAAAAAMBAgUhwQQiQf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwDbwWSy4PZPtWgTsWWPmc9tAD%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/09-891a96a1.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAT%2FxAAfEAEAAQQBBQAAAAAAAAAAAAABAgADBAUREiEiQXH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8An3Oiw3NLsJNskKg8q8pSq9p43oEex0evtKD%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/10-b0f33b68.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAb%2FxAAfEAACAQQCAwAAAAAAAAAAAAABAgADBAUhETFBUXH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AYnKisWNu5p1l0V58e4k3YMUyaFSVO%2BvkQP%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/11-26a6e431.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAX%2FxAAeEAABBAEFAAAAAAAAAAAAAAACAAEDEQQSFSFBcf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCHizw7TKD6eDahLrxFDuoxRB%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/12-1f84271f.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE%2F8QAGhABAAIDAQAAAAAAAAAAAAAAAQADBBEhAv%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCKcSvzj710JkUF5EQP%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/13-dccdb598.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAHhAAAgICAgMAAAAAAAAAAAAAAQIAAwQREhMiMVH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Asz0dgQ450GI5EaU6H2JmMm2xsBuVjHyHsxA%2F%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/14-a7030b22.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIG%2F8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACEQMFEzEhQfD%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8At9pbnEglsnrkj0ItJSAz60CiD%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/15-3e4becdc.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAT%2FxAAdEAACAQQDAAAAAAAAAAAAAAAAAQIDERMhMUGB%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FALc8%2BpbBHSbSk09359YA%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/architecture/16-2c1c562a.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAX%2FxAAeEAABAwQDAAAAAAAAAAAAAAABAAIRAwQhMQUTUf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCPZVmUuOLC%2FBMGAZGdqd2OGiSPURB%2F%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/01-fb493640.jpg",
     "width": 2048,
     "height": 1374,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAME%2F8QAIhAAAAQEBwAAAAAAAAAAAAAAAAECAwQREjETFCIkMlFx%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAKw2aKGTQy2nb2JKeUu%2FRiS%2FE0FiNINctRyK4AA%2F%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/02-6d4592e5.jpg",
     "width": 2047,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf%2FEAB8QAQACAgEFAQAAAAAAAAAAAAECAwARBBMUMUFhUf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCPsa4cKVlu9SrGIPz3mYcYQelU%2FWzWEbJsDc5Oj9xKu%2FLgf%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/03-42238c94.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABAMG%2F8QAIxAAAQMCBgMBAAAAAAAAAAAAAQIDBAAxBRESISRBIlKRof%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwAeJsPT4DT6HTIWCC4vSSbWTlcAH8NFyfGyGHCnohY3H2oYKpXB8jtJAv1latqmJG0jjtW9BQf%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/04-89580ed1.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABQEG%2F8QAHxAAAgICAQUAAAAAAAAAAAAAAQIDEQAEQQUSEyEx%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAMrqIY5Y3jDCh7BW%2BMdQbTorLNHRFiyMvT1XzOO0fW4xuPS1TGpOtCSQLJjGB%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/05-d14a02c3.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABgEH%2F8QAIhAAAgEDAwUBAAAAAAAAAAAAAQIDAAQREiGBBRMxQlGx%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAL1iaW7s5kbZEXQHX6BnmiAv4WGXt2LHckP5NP7kDSgxt3CMcGs1nAE8gA9j%2B0H%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/06-7cf4da2a.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABAMG%2F8QAHxAAAgICAgMBAAAAAAAAAAAAAQMCBAARITESIkET%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FADJZSYbaShkkKPpZLSJa%2BbHWVXWRJcZb7AOZWg1kaNmMWSET47APB5xq2T%2FOPvLofcD%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/07-657c774e.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABQQG%2F8QAIhABAAICAQIHAAAAAAAAAAAAAQIEAAMRIVEFEhMiMTKh%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAB6VKmX6sY7Yz0PkIsg90kef3I9ng9k2SGCovXvm0qRCrHgPjtgu0PVn0Ps4H%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/people/08-16e20815.jpg",
     "width": 2048,
     "height": 1360,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACAxEEEhMhMVH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AzsLYDglhjG6DqD%2Bbq%2BvFAAULjFoiD%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/01-59a90167.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAgQF%2F8QAIRAAAQQBAwUAAAAAAAAAAAAAAQACAxESBSExMjNBcYH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Acmnls9AOwrwDyrWwNxFySDbg2k%2Fu%2FVpN6R6Qf%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/02-914744ea.jpg",
     "width": 2048,
     "height": 1372,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAT%2FxAAcEAEAAgIDAQAAAAAAAAAAAAABAAMCEQQSMSH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Aj41tWs6MqwOnzPXq%2BmpMnHFBYiB%2F%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/03-328bad94.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAT%2FxAAeEAABBAEFAAAAAAAAAAAAAAABAAIREwMEFCEykv%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCzbZALWV2Nbw4CDClv1M9MfooiD%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/04-fbc1e31b.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABQAE%2F8QAIhAAAgEDAgcAAAAAAAAAAAAAAQIDAAQxERMFBhIhIkFR%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FALmS9lTiVlFDN0GQjcAXOO1PpbRBFGq4oi9VWn1ZQT9IrbGzba%2BRwPdB%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/05-23ac842f.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAP%2FxAAcEAEAAgIDAQAAAAAAAAAAAAABAhEAAwQSMSH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8ApyeUb92yDGjshEjdF%2B3jGyIbYoFsm2vfmMD%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/06-498b407b.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF%2F8QAHxAAAQMDBQAAAAAAAAAAAAAAAQACAwQFERIUIkGR%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FANJt3pzwYyfIGSNQVb2h7il9REH%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/07-5b920773.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAME%2F8QAHhAAAgICAgMAAAAAAAAAAAAAAQIAEQQhAwUSE8H%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Ah14D9e59d8JQLWrJvfyYWx8fyNI1XqIgf%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/08-a159ef46.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABQYH%2F8QAIBAAAgAGAgMAAAAAAAAAAAAAAQMAAgQREyEFEjFTkf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwAx%2FGOXXrapiSyc9umQXvFDLR1RlBx0QuPGSAqvfNqB2M1txpWJfrl%2BQH%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/09-31b317f4.jpg",
     "width": 2048,
     "height": 1358,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAQG%2F8QAHxAAAQMDBQAAAAAAAAAAAAAAAQACAwURIQQSMVGx%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAAP%2FEABQRAQAAAAAAAAAAAAAAAAAAAAD%2F2gAMAwEAAhEDEQA%2FAJ9CJTQ4og9gDYyWm2RfJHiz7qMN5vMOekRB%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/places/10-91e653b4.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE%2F8QAGxAAAgMBAQEAAAAAAAAAAAAAAQIAAxESMWH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Az03McZnfA4Ugn5Lay3o5dg3ziIgf%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/01-ddf0636d.jpg",
     "width": 1365,
     "height": 2048,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAT%2FxAAeEAACAQQDAQAAAAAAAAAAAAABAgMABBEhEhQxcf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCC5uLSW4iUxKixoRgDW95P32lJ1XrwNxGSuzj2lB%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/02-fe9b7b7a.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIF%2F8QAIRAAAQMCBwEAAAAAAAAAAAAAAwABAgQRBRQhQ1FhkbH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AiurMSFApIHJEL2fWTX75%2BrIzpW3peuiIP%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/03-29f1f640.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAABAP%2FxAAiEAACAQMCBwAAAAAAAAAAAAABAgMABBEFIRITMTJhkcH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AW6ixs52tCnPkXKKU2ABGSflOj1u0Mal0m4sDOIG6%2BqFb98nkCpHY4GwoP%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/04-72e3bdf2.jpg",
     "width": 2048,
     "height": 2048,
-    "aspect": "1:1"
+    "aspect": "1:1",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAABgIF%2F8QAIRABAAEDAgcAAAAAAAAAAAAAAQIAAxETIQQGEjFBgaL%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8ALTu32yaxdYvZZrn1mtGPMUoxA0gDGCLt9Uc4cG6ZM1Ml6nfzQf%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/05-c28034ca.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAEC%2F8QAIBAAAQIFBQAAAAAAAAAAAAAAAgABAwQFBiERExZVkf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCTFtXDPTcaKdU2wI3IReMb6C74w2FjhtS7tvDREH%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/06-0e3bcaad.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF%2F8QAIBAAAQQBBAMAAAAAAAAAAAAAAwABAhEFBBIiMjFB4f%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwCeWx8Z5Nhw4CIPeOvFNVtSzC6Cyz69n9fURB%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/07-3063f3c0.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAME%2F8QAHhAAAgEFAAMAAAAAAAAAAAAAAQIRAAMEEiExUXH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8AhYU49p7Ye04AhLhB2ZZnU85HkeiK3jOxlAXdWjksGk%2FeUpQf%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/analog/things/08-7ffea488.jpg",
     "width": 2048,
     "height": 1365,
-    "aspect": "4:3"
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFQABAQAAAAAAAAAAAAAAAAAAAAH%2FxAAeEAACAgICAwAAAAAAAAAAAAACAwABESEEEhQiMv%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwB4wLtnF5Ai0hqiWzGN43qRNdEgPRfqNV81EQP%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
     "src": "/photos/bio/portrait-bc8f118e.jpg",
     "width": 1600,
     "height": 2400,
-    "aspect": "3:4"
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAGxABAAMAAwEAAAAAAAAAAAAAAQACAxESIUH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Awtq5GNGt10V7HHgfIk4gf%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/01-aa6406ee.jpg",
-    "width": 1800,
-    "height": 1200,
-    "aspect": "4:3"
+    "src": "/photos/digital/live-music/01-ee390260.jpg",
+    "width": 2048,
+    "height": 1365,
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAQG%2F8QAHhAAAQQBBQAAAAAAAAAAAAAAAQACERIEAyExQWH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAB%2F8QAFhEBAQEAAAAAAAAAAAAAAAAAEQAB%2F9oADAMBAAIRAxEAPwDF4Jx7ubrNtYQ0kkBpnxTvm52HPQRE7LoX%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/02-6d87dc5e.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/02-bd265ff5.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAEG%2F8QAHRAAAgICAwEAAAAAAAAAAAAAAQIAAwUhBBGxEv%2FEABUBAQEAAAAAAAAAAAAAAAAAAAEF%2F8QAGxEAAQUBAQAAAAAAAAAAAAAAAQACBBESIZH%2F2gAMAwEAAhEDEQA%2FAMlxWRibLFWwjXyfYlwQ7ydYOwQ3kQbH326VyMdssgeL%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/03-1d8855ef.jpg",
-    "width": 1800,
-    "height": 1200,
-    "aspect": "4:3"
+    "src": "/photos/digital/live-music/03-a4e449e9.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAUG%2F8QAHRAAAgICAwEAAAAAAAAAAAAAAQIAAwQREyExYf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAP%2FxAAYEQADAQEAAAAAAAAAAAAAAAAAAUESIv%2FaAAwDAQACEQMRAD8AyjYGPalZpyk53JDVa0F19MSepOm7PkRuagnqM%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/04-8374be14.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/04-a5e562c2.jpg",
+    "width": 2048,
+    "height": 1365,
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAUG%2F8QAIBAAAwABAwUBAAAAAAAAAAAAAQIDAAQFEQYSMUFRYf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwDM7cU3Iz0lpBrswSVlPBB9A%2FRlB9u6ei7StfVvRD2uyjgEjyR%2BYxgf%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/05-2054c2b7.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/05-c69050ab.jpg",
+    "width": 2048,
+    "height": 1365,
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAHRAAAgICAwEAAAAAAAAAAAAAAQIAAwQRBRIxcf%2FEABUBAQEAAAAAAAAAAAAAAAAAAAME%2F8QAGREAAwADAAAAAAAAAAAAAAAAAAECAxEh%2F9oADAMBAAIRAxEAPwDK8Xk4%2BKGd6RdZode3gPyUs5ax7Gcqu2JJ0sRD10ujJSlI%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/06-85625b27.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/06-dc7864e2.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF%2F8QAIBAAAgICAAcAAAAAAAAAAAAAAQIABAMREiEiMVFxsf%2FEABQBAQAAAAAAAAAAAAAAAAAAAAD%2FxAAUEQEAAAAAAAAAAAAAAAAAAAAA%2F9oADAMBAAIRAxEAPwDIUVUvrZGVWV2Llmcb2QdgeBz%2BRLWRGtZOJVPQO49RA%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/07-1489e432.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/07-7b4a5fe8.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAEG%2F8QAHxAAAQMDBQAAAAAAAAAAAAAAAQACAwQSMREhUWFx%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAA%2F%2FEABcRAQEBAQAAAAAAAAAAAAAAAAEAEVH%2F2gAMAwEAAhEDEQA%2FAMfNSCLLgW869IpAA624A7nPiIhZnOX%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/08-581df86b.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/08-36d4829c.jpg",
+    "width": 2048,
+    "height": 1365,
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIG%2F8QAIRAAAQQCAAcAAAAAAAAAAAAAAQACAxESIQQFExQiMXH%2FxAAVAQEBAAAAAAAAAAAAAAAAAAADBP%2FEABkRAQADAQEAAAAAAAAAAAAAAAEAAhESIf%2FaAAwDAQACEQMRAD8Ay%2FCds6CQyyYmiQGsuvHW%2FoUxz8u6bc4xlQvbvaIrG7Wo5B41fZ%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/09-a2ee1324.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/09-807c3921.jpg",
+    "width": 2048,
+    "height": 1365,
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF%2F8QAHhAAAQQCAwEAAAAAAAAAAAAAAQADBRECBBJBgaH%2FxAAUAQEAAAAAAAAAAAAAAAAAAAAA%2F8QAFBEBAAAAAAAAAAAAAAAAAAAAAP%2FaAAwDAQACEQMRAD8Aik5uP2NZxp3U4h5wjniKoY1ZHvSxRtRYAAijkB2XzZ%2BIiD%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/10-c2d99622.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/10-f9393035.jpg",
+    "width": 1379,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAIG%2F8QAHhAAAQMEAwAAAAAAAAAAAAAAEQABAgMSE2EEFEH%2FxAAVAQEBAAAAAAAAAAAAAAAAAAABBP%2FEABgRAQADAQAAAAAAAAAAAAAAAAEAAhED%2F9oADAMBAAIRAxEAPwDFNwqnUz2lnkNtsIqjUnjF8g3h2iR2WPGuE%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/11-bf3a03c5.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/11-b8bdf83b.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAHxAAAgICAQUAAAAAAAAAAAAAAQIAAwQRMTJCcbHB%2F8QAFQEBAQAAAAAAAAAAAAAAAAAABAX%2FxAAXEQEAAwAAAAAAAAAAAAAAAAABAAIR%2F9oADAMBAAIRAxEAPwDOV0460XKiFrFYbs7VGuNefUSOMSMq7RPT9iNqaSfdxn%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/12-d74488dc.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/12-fe37ee4e.jpg",
+    "width": 2048,
+    "height": 1365,
+    "aspect": "4:3",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%20280'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAHAAoDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF%2F8QAIBAAAgIBAwUAAAAAAAAAAAAAAQIAAwUTFCEEESJBUf%2FEABUBAQEAAAAAAAAAAAAAAAAAAAQF%2F8QAGhEBAAEFAAAAAAAAAAAAAAAAAQACAwQSQv%2FaAAwDAQACEQMRAD8Anj9t1GYxtt1z6tbLpIB4gck95v34pnvsbcnliff2IguSVcg0vJTP%2F9k%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/13-55e1d91d.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/13-2ffd2cce.jpg",
+    "width": 1444,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAUG%2F8QAHhAAAgICAgMAAAAAAAAAAAAAAQIAEQMhBRITFUH%2FxAAVAQEBAAAAAAAAAAAAAAAAAAABAv%2FEABURAQEAAAAAAAAAAAAAAAAAAAEA%2F9oADAMBAAIRAxEAPwDM%2BjI4B%2BTOXGEpeoJ2xLURXyoklSfC4s1rUQKlv%2F%2FZ'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/14-9499d9a8.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/14-a096b4d9.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF%2F8QAHxAAAQMDBQAAAAAAAAAAAAAAAQACEQMEBQYhUWFx%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAA%2F%2FEABkRAAMAAwAAAAAAAAAAAAAAAAABAgMRIv%2FaAAwDAQACEQMRAD8AwNSW9K0vTSaIdMRx6ijz7nOy9QuJJMbk9IminoTI%2Bmf%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   },
   {
-    "src": "/photos/live-music/whitewater-11-29-24/15-e51a24c8.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/16-853094e7.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/17-d2a3776a.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/18-2cb94036.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/19-c0b90ba7.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/20-2ac19dc1.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/21-783a0941.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/22-08b81ff9.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/23-57fd325e.jpg",
-    "width": 1199,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/24-8b7253d1.jpg",
-    "width": 1800,
-    "height": 1200,
-    "aspect": "4:3"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/25-c7a31d4b.jpg",
-    "width": 1800,
-    "height": 1199,
-    "aspect": "4:3"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/26-4e96aefa.jpg",
-    "width": 1800,
-    "height": 1200,
-    "aspect": "4:3"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/27-4cf387a4.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/28-d47802fd.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/29-8eca56f5.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/30-29014b20.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/31-d077a4ca.jpg",
-    "width": 1800,
-    "height": 1200,
-    "aspect": "4:3"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/32-dae4483b.jpg",
-    "width": 1800,
-    "height": 1200,
-    "aspect": "4:3"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/33-772a31dd.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/34-aeaf273e.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/35-5b55d54e.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/36-a6371eea.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/37-c3670364.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/38-b3b1b4de.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
-  },
-  {
-    "src": "/photos/live-music/whitewater-11-29-24/39-a7fa23af.jpg",
-    "width": 1200,
-    "height": 1800,
-    "aspect": "3:4"
+    "src": "/photos/digital/live-music/15-3aa3e704.jpg",
+    "width": 1365,
+    "height": 2048,
+    "aspect": "3:4",
+    "blur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20280%20400'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cfilter%20id%3D'b'%20color-interpolation-filters%3D'sRGB'%3E%3CfeGaussianBlur%20stdDeviation%3D'20'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'discrete'%20tableValues%3D'1%201'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cimage%20width%3D'100%25'%20height%3D'100%25'%20preserveAspectRatio%3D'xMidYMid%20slice'%20filter%3D'url(%23b)'%20href%3D'data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P%2F2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P%2FwAARCAAKAAcDASIAAhEBAxEB%2F8QAFgABAQEAAAAAAAAAAAAAAAAAAAMG%2F8QAHBAAAgMAAwEAAAAAAAAAAAAAAQIAAxEEElGR%2F8QAFAEBAAAAAAAAAAAAAAAAAAAAA%2F%2FEABcRAQEBAQAAAAAAAAAAAAAAAAEAAhH%2F2gAMAwEAAhEDEQA%2FAMTYm8ephW4Zt3wiJMuwXOx%2BxF5K5G%2F%2F2Q%3D%3D'%2F%3E%3C%2Fsvg%3E"
   }
 ]

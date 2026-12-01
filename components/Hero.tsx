@@ -4,19 +4,23 @@ import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { getHeroPhotos } from "@/content/portfolio.config";
 import { DURATION, EASE_OUT } from "@/lib/constants";
 
 /** How long each slide is fully visible, in seconds. */
 const HOLD = 5;
+
+export interface HeroPhoto {
+  src: string;
+  /** width / height */
+  ratio: number;
+}
 
 /**
  * Pick slides for this visit: Analog photos whose orientation suits the screen
  * (horizontal on wide screens, vertical on tall ones, so `cover` barely crops),
  * in a fresh random order.
  */
-function pickSlides(): string[] {
-  const all = getHeroPhotos();
+function pickSlides(all: HeroPhoto[]): string[] {
   const wide = window.innerWidth >= window.innerHeight;
   const suited = all.filter((p) => (wide ? p.ratio > 1.2 : p.ratio < 0.9));
   const pool = (suited.length >= 3 ? suited : all).map((p) => p.src);
@@ -29,9 +33,9 @@ function pickSlides(): string[] {
   return pool;
 }
 
-function Slideshow() {
+function Slideshow({ photos }: { photos: HeroPhoto[] }) {
   // Runs only in the browser (see `dynamic` below), so randomness is safe here.
-  const [slides] = useState(pickSlides);
+  const [slides] = useState(() => pickSlides(photos));
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -90,7 +94,7 @@ const ClientSlideshow = dynamic(() => Promise.resolve(Slideshow), { ssr: false }
  * Hero — full-viewport crossfading slideshow with a slow Ken Burns drift.
  * The name and links live in the Nav, so nothing is overlaid here.
  */
-export default function Hero() {
+export default function Hero({ photos }: { photos: HeroPhoto[] }) {
   return (
     <section
       style={{
@@ -102,7 +106,7 @@ export default function Hero() {
         backgroundColor: "var(--black)",
       }}
     >
-      <ClientSlideshow />
+      <ClientSlideshow photos={photos} />
     </section>
   );
 }

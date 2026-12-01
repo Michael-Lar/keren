@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { siteConfig } from "@/content/portfolio.config";
+import { siteConfig, getPhotoBlur } from "@/content/portfolio.config";
 import SquareTile from "./SquareTile";
 
 /** Group landing page (/analog, /digital): one square tile per shoot, in config order. */
@@ -19,6 +19,7 @@ export default function GroupPage({ groupId }: { groupId: string }) {
             title={shoot.title}
             href={`/shoot/${shoot.id}`}
             coverImage={shoot.coverImage}
+            blur={getPhotoBlur(shoot.coverImage)}
             index={i}
           />
         ))}

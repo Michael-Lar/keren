@@ -4,7 +4,8 @@ import "@/styles/globals.css";
 import Nav from "@/components/Nav";
 import GrainOverlay from "@/components/GrainOverlay";
 import MotionProvider from "@/components/MotionProvider";
-import { siteConfig } from "@/content/portfolio.config";
+import { pageMeta, structuredData } from "@/lib/seo";
+import { siteConfig, getShootGroups } from "@/content/portfolio.config";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -29,17 +30,11 @@ const lora = Lora({
   display: "swap",
 });
 
-const siteTitle = `${siteConfig.name} | ${siteConfig.tagline}`;
-
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   // Pages set just their own name ("Analog"); the template adds the site name.
-  title: { default: siteTitle, template: `%s | ${siteConfig.name}` },
-  description: siteConfig.bio.paragraphs[0],
-  openGraph: {
-    title: siteTitle,
-    description: siteConfig.bio.paragraphs[0],
-    images: [siteConfig.shareImage],
-  },
+  title: { default: `${siteConfig.name} | ${siteConfig.tagline}`, template: `%s | ${siteConfig.name}` },
+  ...pageMeta({ description: siteConfig.description, path: "/" }),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,13 +46,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${cormorant.variable} ${dmMono.variable} ${lora.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          // `<` escaped so the JSON can't close the script tag
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
+        />
         {/* Without JavaScript, images can't report "loaded" — show them anyway */}
         <noscript>
           <style>{`.fade-image { opacity: 1 !important; }`}</style>
         </noscript>
         <MotionProvider>
           <GrainOverlay />
-          <Nav />
+          <Nav name={siteConfig.name} shootGroups={getShootGroups()} />
           <div className="page-wrapper">{children}</div>
         </MotionProvider>
       </body>

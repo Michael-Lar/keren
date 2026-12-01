@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { siteConfig, getShootById, getGroupForShoot } from "@/content/portfolio.config";
 import BackLink from "@/components/BackLink";
 import PhotoGrid from "@/components/PhotoGrid";
+import { pageMeta } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ shootId: string }>;
@@ -16,7 +17,12 @@ export async function generateMetadata({ params }: Props) {
   const { shootId } = await params;
   const shoot = getShootById(shootId);
   const group = getGroupForShoot(shootId);
-  return shoot && group ? { title: `${shoot.title} · ${group.title}` } : {};
+  if (!shoot || !group) return {};
+  return pageMeta({
+    title: `${shoot.title} · ${group.title}`,
+    description: `${shoot.title}: ${group.title.toLowerCase()} photography by ${siteConfig.name}. ${shoot.photos.length} photographs.`,
+    path: `/shoot/${shoot.id}`,
+  });
 }
 
 export default async function ShootPage({ params }: Props) {
