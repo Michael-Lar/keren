@@ -1,0 +1,61 @@
+import type { Photo, PhotoLayout } from "@/content/portfolio.config";
+
+const isLandscape = (p: Photo) => p.aspect === "4:3";
+
+/** Split `items` into as few rows of at most `max` as possible, sized as evenly as possible (4 → 2+2, 5 → 3+2). */
+function splitEvenly<T>(items: T[], max: number): T[][] {
+  const count = Math.ceil(items.length / max);
+  const base = Math.floor(items.length / count);
+  const extra = items.length % count;
+  const rows: T[][] = [];
+  let i = 0;
+  for (let r = 0; r < count; r++) {
+    const size = base + (r < extra ? 1 : 0);
+    rows.push(items.slice(i, i + size));
+    i += size;
+  }
+  return rows;
+}
+
+/**
+ * Row-packing for a shoot's photo grid. Photos in a row are scaled to share one
+ * height (see PhotoGrid), so no photo is ever cropped.
+ *
+ * Default:
+ * - a landscape shares a row with the photo after it
+ * - consecutive portrait/square photos share rows of up to `perRow` (3), split evenly
+ * - a lone portrait/square pairs with the landscape after it
+ * - a photo left over at the end gets the full width
+ *
+ * `soloLandscapes`: every landscape gets its own full-width row instead.
+ */
+export function buildRows(photos: Photo[], { soloLandscapes = false, perRow = 3 }: PhotoLayout = {}): Photo[][] {
+  const rows: Photo[][] = [];
+  let i = 0;
+
+  while (i < photos.length) {
+    const current = photos[i];
+
+    if (isLandscape(current)) {
+      const pairWithNext = !soloLandscapes && i + 1 < photos.length;
+      rows.push(pairWithNext ? [current, photos[i + 1]] : [current]);
+      i += pairWithNext ? 2 : 1;
+      continue;
+    }
+
+    // A run of consecutive portrait/square photos
+    let end = i;
+    while (end < photos.length && !isLandscape(photos[end])) end++;
+    const run = photos.slice(i, end);
+
+    if (run.length === 1 && !soloLandscapes && end < photos.length) {
+      rows.push([current, photos[end]]); // lone portrait + the landscape after it
+      i = end + 1;
+    } else {
+      rows.push(...splitEvenly(run, perRow));
+      i = end;
+    }
+  }
+
+  return rows;
+}

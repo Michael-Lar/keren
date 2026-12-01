@@ -42,7 +42,7 @@ export default async function ShootPage({ params }: Props) {
           {count} {count === 1 ? "photo" : "photos"}
         </span>
       </header>
-      <PhotoGrid photos={shoot.photos} />
+      <PhotoGrid photos={shoot.photos} layout={shoot.layout} />
     </main>
   );
 }

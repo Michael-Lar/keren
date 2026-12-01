@@ -2,66 +2,22 @@
 
 import { useState, type CSSProperties } from "react";
 import { AnimatePresence } from "framer-motion";
-import { type Photo } from "@/content/portfolio.config";
+import { type Photo, type PhotoLayout } from "@/content/portfolio.config";
+import { buildRows } from "@/lib/photo-layout";
 import Lightbox from "./Lightbox";
 import FadeImage from "./FadeImage";
 
 interface PhotoGridProps {
   photos: Photo[];
+  /** Per-shoot row tweaks from the config. */
+  layout?: PhotoLayout;
 }
 
-/**
- * Row-packing algorithm:
- * - Landscape always pairs with the next photo → 2-image row
- * - 2+ consecutive non-landscape photos → 3-image row
- * - Solo photo at end → full-width row
- * On phones (<600px) rows stack, so every photo is full width (see globals.css).
+/*
+ * Photos are packed into rows (lib/photo-layout.ts); within a row each photo's
+ * width share is its aspect ratio, so the row has one height and nothing is
+ * cropped. On phones (<600px) rows stack and every photo is full width.
  */
-function buildRows(photos: Photo[]): Photo[][] {
-  const rows: Photo[][] = [];
-  let i = 0;
-
-  while (i < photos.length) {
-    const current = photos[i];
-
-    if (current.aspect === "4:3") {
-      // Landscape: pair with one more
-      if (i + 1 < photos.length) {
-        rows.push([current, photos[i + 1]]);
-        i += 2;
-      } else {
-        rows.push([current]);
-        i += 1;
-      }
-    } else {
-      // Portrait/square: count consecutive non-landscape (up to 3)
-      let count = 1;
-      while (
-        i + count < photos.length &&
-        photos[i + count].aspect !== "4:3" &&
-        count < 3
-      ) {
-        count++;
-      }
-
-      if (count >= 2) {
-        rows.push(photos.slice(i, i + count));
-        i += count;
-      } else {
-        // Only 1 non-landscape before a landscape or end
-        if (i + 1 < photos.length) {
-          rows.push([current, photos[i + 1]]);
-          i += 2;
-        } else {
-          rows.push([current]);
-          i += 1;
-        }
-      }
-    }
-  }
-
-  return rows;
-}
 
 /** Widest the grid gets: .page caps at 1200px with 40px side padding. */
 const GRID_MAX = 1120;
@@ -111,7 +67,7 @@ function GridPhoto({ photo, index, sizes, style, onOpen }: GridPhotoProps) {
   );
 }
 
-export default function PhotoGrid({ photos }: PhotoGridProps) {
+export default function PhotoGrid({ photos, layout }: PhotoGridProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const lightbox = (
@@ -123,7 +79,7 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
   );
 
   // All-landscape shoots use a simple 2-col uniform grid
-  if (photos.every((p) => p.aspect === "4:3")) {
+  if (!layout?.soloLandscapes && photos.every((p) => p.aspect === "4:3")) {
     return (
       <>
         <div className="photo-grid-uniform">
@@ -146,7 +102,7 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
   // Track each photo's position in the original list so clicks open the right lightbox slide.
   const rows: { photo: Photo; index: number }[][] = [];
   let next = 0;
-  for (const row of buildRows(photos)) {
+  for (const row of buildRows(photos, layout)) {
     rows.push(row.map((photo) => ({ photo, index: next++ })));
   }
 

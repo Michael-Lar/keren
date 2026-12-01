@@ -121,6 +121,8 @@ export const siteConfig = {
           title: "People",
           coverImage: photoAt("analog/people", 1),
           photos: album("analog/people"),
+          // Keren: landscapes on their own rows, squares two by two
+          layout: { soloLandscapes: true, perRow: 2 },
         },
         {
           id: "places",
@@ -139,6 +141,8 @@ export const siteConfig = {
           title: "Architecture",
           coverImage: photoAt("analog/architecture", 1),
           photos: album("analog/architecture"),
+          // Keren: landscapes larger, each on its own row
+          layout: { soloLandscapes: true },
         },
       ],
     },
@@ -155,7 +159,7 @@ export const siteConfig = {
         },
       ],
     },
-  ],
+  ] satisfies Group[],
 };
 
 // ============================================================
@@ -175,11 +179,20 @@ export type Photo = {
   blur: string;
 };
 
+/** Optional per-shoot grid tweaks (see lib/photo-layout.ts). */
+export type PhotoLayout = {
+  /** Give every landscape photo its own full-width row. */
+  soloLandscapes?: boolean;
+  /** Most portrait/square photos side by side in a row (default 3). */
+  perRow?: 2 | 3;
+};
+
 export type Shoot = {
   id: string;
   title: string;
   coverImage: string;
   photos: Photo[];
+  layout?: PhotoLayout;
 };
 
 export type Group = {

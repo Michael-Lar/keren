@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { DURATION, EASE_OUT } from "@/lib/constants";
+import { DURATION } from "@/lib/constants";
 
 /** How long each slide is fully visible, in seconds. */
 const HOLD = 5;
@@ -58,22 +58,14 @@ function Slideshow({ photos }: { photos: HeroPhoto[] }) {
           transition={{ duration: DURATION.slow, ease: "easeInOut" }}
           style={{ position: "absolute", inset: 0, overflow: "hidden" }}
         >
-          {/* Drift runs through the whole hold + both crossfades, so motion never stops mid-fade */}
-          <motion.div
-            initial={{ scale: 1 }}
-            animate={{ scale: 1.06 }}
-            transition={{ duration: HOLD + DURATION.slow * 2, ease: EASE_OUT }}
-            style={{ position: "absolute", inset: 0 }}
-          >
-            <Image
-              src={slides[current]}
-              alt=""
-              fill
-              sizes="100vw"
-              preload={current === 0}
-              style={{ objectFit: "cover" }}
-            />
-          </motion.div>
+          <Image
+            src={slides[current]}
+            alt=""
+            fill
+            sizes="100vw"
+            preload={current === 0}
+            style={{ objectFit: "cover" }}
+          />
         </motion.div>
       </AnimatePresence>
 
@@ -91,7 +83,7 @@ function Slideshow({ photos }: { photos: HeroPhoto[] }) {
 const ClientSlideshow = dynamic(() => Promise.resolve(Slideshow), { ssr: false });
 
 /**
- * Hero — full-viewport crossfading slideshow with a slow Ken Burns drift.
+ * Hero — full-viewport crossfading slideshow (photos stay still; no zoom).
  * The name and links live in the Nav, so nothing is overlaid here.
  */
 export default function Hero({ photos }: { photos: HeroPhoto[] }) {

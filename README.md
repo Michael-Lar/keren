@@ -74,6 +74,9 @@ Photos are never cropped. Each row is sized so its photos share one height:
 - a landscape photo pairs with the next photo (2 per row)
 - 2–3 consecutive portrait/square photos share a row
 - a lone last photo is full width
+- per category, `layout` in the config can give landscapes their own full-width row
+  (`soloLandscapes: true`) and/or limit rows to 2 photos (`perRow: 2`). People and
+  Architecture use these (Keren's request). The logic lives in `lib/photo-layout.ts`.
 - on phones (<600px) every photo is full width
 - shoots that are all landscape use a simple 2-column grid
 
