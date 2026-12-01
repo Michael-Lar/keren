@@ -1,16 +1,16 @@
-import GroupPage from "@/components/GroupPage";
-import { siteConfig } from "@/content/portfolio.config";
-import { pageMeta } from "@/lib/seo";
+import TilePage from "@/components/TilePage";
+import { entryHref, getGroup, siteConfig } from "@/content/portfolio.config";
+import { listTitles, pageMeta } from "@/lib/seo";
 
-const group = siteConfig.groups.find((g) => g.id === "analog")!;
-const shootList = new Intl.ListFormat("en", { type: "conjunction" }).format(group.shoots.map((s) => s.title));
+const group = getGroup("analog");
 
 export const metadata = pageMeta({
-  title: "Analog",
-  description: `Analog photography by ${siteConfig.name}: ${shootList}.`,
+  title: group.title,
+  description: `${group.title} photography by ${siteConfig.name}: ${listTitles(group.entries)}.`,
   path: "/analog",
 });
 
 export default function AnalogPage() {
-  return <GroupPage groupId="analog" />;
+  const tiles = group.entries.map((e) => ({ title: e.title, href: entryHref(group, e), coverImage: e.coverImage }));
+  return <TilePage title={group.title} shape={group.tiles} tiles={tiles} />;
 }

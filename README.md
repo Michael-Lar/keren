@@ -18,14 +18,18 @@ pushing to GitHub does not deploy.
 ```
 /                    Full-screen slideshow: random Analog photos, new order each visit
 /analog              2×2 tiles: People · Places · Things · Architecture
-/digital             Square tiles: Live Music (Projects to come)
+/digital             Wide tiles: Live Music, Projects
+/digital/projects    Wide tiles: Perception, KSDRKL, Sometimes, Not Often
 /shoot/[shootId]     Photo grid + full-screen lightbox for one category
 /bio                 Portrait, bio text, email + Instagram
 ```
 
-- `content/portfolio.config.ts`: all content (name, bio, contact, hero images, groups → shoots → photos). Most edits happen here.
+- `content/portfolio.config.ts`: all content. Groups (Analog, Digital) hold entries: a shoot
+  (a gallery at `/shoot/<id>`) or a collection of shoots (its own tile page, e.g. `/digital/projects`).
+  Groups choose `tiles: "square" | "wide"`; shoots can set `layout` and an optional `link` shown
+  under the photos.
 - `content/photo-meta.json`: generated width/height for every photo. Don't edit by hand.
-- `components/`: `PhotoGrid` (row-packing grid), `Lightbox`, `Hero`, `Nav`, `GroupPage` + `SquareTile` (Analog/Digital pages), `FadeImage` (images fade in once loaded).
+- `components/`: `PhotoGrid` (row-packing grid), `Lightbox`, `Hero`, `Nav`, `TilePage` + `Tile` (group and collection pages), `FadeImage` (images fade in once loaded).
 - `styles/globals.css`: design tokens (colors, fonts, motion) and all shared styles: page shell, type, tiles, grid, lightbox, bio.
 - `lib/constants.ts`: the same motion values for Framer Motion, plus the z-index stack.
 
@@ -75,8 +79,9 @@ Photos are never cropped. Each row is sized so its photos share one height:
 - 2–3 consecutive portrait/square photos share a row
 - a lone last photo is full width
 - per category, `layout` in the config can give landscapes their own full-width row
-  (`soloLandscapes: true`) and/or limit rows to 2 photos (`perRow: 2`). People and
-  Architecture use these (Keren's request). The logic lives in `lib/photo-layout.ts`.
+  (`soloLandscapes: true`), limit rows to 2 photos (`perRow: 2`), or list exact rows by photo
+  number (`rows: [[1], [2], [3, 4]]`, used while it still matches the album). People,
+  Architecture and KSDRKL use these (Keren's requests). The logic lives in `lib/photo-layout.ts`.
 - on phones (<600px) every photo is full width
 - shoots that are all landscape use a simple 2-column grid
 

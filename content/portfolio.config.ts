@@ -114,7 +114,8 @@ export const siteConfig = {
     {
       id: "analog",
       title: "Analog",
-      shoots: [
+      tiles: "square",
+      entries: [
         // Synced from Lightroom (content/lightroom-albums.json): `npm run sync`
         {
           id: "people",
@@ -149,13 +150,43 @@ export const siteConfig = {
     {
       id: "digital",
       title: "Digital",
-      shoots: [
-        // TODO: add Projects when its album arrives
+      // Keren: Live Music and Projects as wide rectangles stacked, not squares
+      tiles: "wide",
+      entries: [
         {
           id: "live-music",
           title: "Live Music",
           coverImage: photoAt("digital/live-music", 1),
           photos: album("digital/live-music"),
+        },
+        {
+          // A collection: its own page (/digital/projects) listing the projects
+          id: "projects",
+          title: "Projects",
+          coverImage: photoAt("digital/projects/perception", 1), // Keren: the Perception photo
+          shoots: [
+            {
+              id: "perception",
+              title: "Perception",
+              coverImage: photoAt("digital/projects/perception", 1),
+              photos: album("digital/projects/perception"),
+            },
+            {
+              id: "ksdrkl",
+              title: "KSDRKL",
+              coverImage: photoAt("digital/projects/ksdrkl", 1),
+              photos: album("digital/projects/ksdrkl"),
+              // Keren: 1, 2, 5, 6, 7 on their own rows; 3 and 4 together
+              layout: { rows: [[1], [2], [3, 4], [5], [6], [7]] },
+            },
+            {
+              id: "sometimes-not-often",
+              title: "Sometimes, Not Often",
+              coverImage: photoAt("digital/projects/sometimes-not-often", 1),
+              photos: album("digital/projects/sometimes-not-often"),
+              link: { href: "https://sometimesnotoften.com/", label: "sometimesnotoften.com" },
+            },
+          ],
         },
       ],
     },
@@ -185,42 +216,104 @@ export type PhotoLayout = {
   soloLandscapes?: boolean;
   /** Most portrait/square photos side by side in a row (default 3). */
   perRow?: 2 | 3;
+  /**
+   * Exact rows by photo number, e.g. [[1], [2], [3, 4]]. Must list every photo once,
+   * in order; if the album changes so it no longer fits, the automatic layout is used.
+   */
+  rows?: number[][];
 };
 
+/** A gallery page: /shoot/<id>. */
 export type Shoot = {
   id: string;
   title: string;
   coverImage: string;
   photos: Photo[];
   layout?: PhotoLayout;
+  /** Optional link shown centered under the photos. */
+  link?: { href: string; label: string };
 };
+
+/** A tile that opens a page of further tiles: /<group>/<id> (e.g. /digital/projects). */
+export type Collection = {
+  id: string;
+  title: string;
+  coverImage: string;
+  shoots: Shoot[];
+};
+
+export type Entry = Shoot | Collection;
 
 export type Group = {
   id: string;
   title: string;
-  shoots: Shoot[];
+  /** Tile shape on the group page: squares two per row, or wide rectangles stacked. */
+  tiles: "square" | "wide";
+  entries: Entry[];
 };
 
 export type SiteConfig = typeof siteConfig;
 
-/** Get all shoots across groups. */
+/** The groups, typed for the helpers below. */
+const GROUPS: Group[] = siteConfig.groups;
+
+export function isCollection(entry: Entry): entry is Collection {
+  return "shoots" in entry;
+}
+
+/** A group by id ("analog", "digital"). */
+export function getGroup(groupId: string): Group {
+  const group = GROUPS.find((g) => g.id === groupId);
+  if (!group) throw new Error(`No group "${groupId}" in portfolio.config.ts`);
+  return group;
+}
+
+/** Page address for a group-page tile. */
+export function entryHref(group: Group, entry: Entry): string {
+  return isCollection(entry) ? `/${group.id}/${entry.id}` : `/shoot/${entry.id}`;
+}
+
+/** Every shoot in a group, including those inside collections. */
+export function groupShoots(group: Group): Shoot[] {
+  return group.entries.flatMap((e) => (isCollection(e) ? e.shoots : [e]));
+}
+
+/** Every shoot on the site. */
 export function getAllShoots(): Shoot[] {
-  return siteConfig.groups.flatMap((g) => g.shoots);
+  return GROUPS.flatMap(groupShoots);
 }
 
-/** Find a shoot by id. */
-export function getShootById(shootId: string): Shoot | undefined {
-  return getAllShoots().find((s) => s.id === shootId);
+/** Every collection, with its group. */
+export function getAllCollections(): { group: Group; collection: Collection }[] {
+  return GROUPS.flatMap((group) =>
+    group.entries.filter(isCollection).map((collection) => ({ group, collection }))
+  );
 }
 
-/** Find the group that contains a shoot. */
-export function getGroupForShoot(shootId: string): Group | undefined {
-  return siteConfig.groups.find((g) => g.shoots.some((s) => s.id === shootId));
+/** A shoot plus where it lives: its group, and its collection if it's inside one. */
+export function findShoot(shootId: string): { shoot: Shoot; group: Group; collection?: Collection } | undefined {
+  for (const group of GROUPS) {
+    for (const entry of group.entries) {
+      if (isCollection(entry)) {
+        const shoot = entry.shoots.find((s) => s.id === shootId);
+        if (shoot) return { shoot, group, collection: entry };
+      } else if (entry.id === shootId) {
+        return { shoot: entry, group };
+      }
+    }
+  }
+  return undefined;
+}
+
+/** A collection by its URL parts, e.g. ("digital", "projects"). */
+export function findCollection(groupId: string, collectionId: string) {
+  return getAllCollections().find((c) => c.group.id === groupId && c.collection.id === collectionId);
 }
 
 /** Homepage slideshow pool: every photo in the Analog group (shuffled per visit by Hero). */
 export function getHeroPhotos(): Photo[] {
-  return siteConfig.groups.find((g) => g.id === "analog")?.shoots.flatMap((s) => s.photos) ?? [];
+  const analog = GROUPS.find((g) => g.id === "analog");
+  return analog ? groupShoots(analog).flatMap((s) => s.photos) : [];
 }
 
 /** Blurred loading preview for any photo path (e.g. a cover image), or undefined. */
@@ -230,5 +323,5 @@ export function getPhotoBlur(src: string): string | undefined {
 
 /** Shoot id → group id, e.g. { people: "analog" }. Lets the Nav mark the current section. */
 export function getShootGroups(): Record<string, string> {
-  return Object.fromEntries(siteConfig.groups.flatMap((g) => g.shoots.map((s) => [s.id, g.id])));
+  return Object.fromEntries(GROUPS.flatMap((g) => groupShoots(g).map((s) => [s.id, g.id])));
 }

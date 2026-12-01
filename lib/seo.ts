@@ -62,3 +62,8 @@ export function structuredData() {
     ],
   };
 }
+
+/** "A, B and C" */
+export function listTitles(items: { title: string }[]): string {
+  return new Intl.ListFormat("en", { type: "conjunction" }).format(items.map((i) => i.title));
+}

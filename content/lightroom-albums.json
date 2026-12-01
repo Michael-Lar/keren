@@ -1,8 +1,11 @@
 {
-  "$comment": "Site folder (under public/photos/) → Lightroom share link. `npm run sync` mirrors each album into its folder in Keren's custom order.",
+  "$comment": "Site folder (under public/photos/) \u2192 Lightroom share link. `npm run sync` mirrors each album into its folder in Keren's custom order.",
   "analog/people": "https://lightroom.adobe.com/shares/b8cf344b87b9487284af0b0b65b87f12",
   "analog/places": "https://lightroom.adobe.com/shares/6aca8b6ad31c4c0b986939769fb70c25",
   "analog/things": "https://lightroom.adobe.com/shares/5bba63689a1a4c7aa5a84a3af541f185",
   "analog/architecture": "https://lightroom.adobe.com/shares/7a74cec3a30c45398644a1a7eb586505",
-  "digital/live-music": "https://lightroom.adobe.com/shares/482b28319834456995b19e93c4a56a08"
+  "digital/live-music": "https://lightroom.adobe.com/shares/482b28319834456995b19e93c4a56a08",
+  "digital/projects/perception": "https://lightroom.adobe.com/shares/e9ac8535567b4ff6ae0827a18b71a815",
+  "digital/projects/ksdrkl": "https://lightroom.adobe.com/shares/95c9c89e82d84a0180476d1f704f5a19",
+  "digital/projects/sometimes-not-often": "https://lightroom.adobe.com/shares/b2bc33c0e8094d34aa5fdf78d621c92f"
 }

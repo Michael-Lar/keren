@@ -17,6 +17,17 @@ function splitEvenly<T>(items: T[], max: number): T[][] {
   return rows;
 }
 
+/** Rows given by photo number, or null if they no longer match the photos exactly. */
+function explicitRows(photos: Photo[], rows: number[][]): Photo[][] | null {
+  const numbers = rows.flat();
+  const fits = numbers.length === photos.length && numbers.every((n, i) => n === i + 1);
+  if (!fits) {
+    console.warn(`photo-layout: "rows" lists ${numbers.length} photos but the album has ${photos.length}; using the automatic layout.`);
+    return null;
+  }
+  return rows.map((row) => row.map((n) => photos[n - 1]));
+}
+
 /**
  * Row-packing for a shoot's photo grid. Photos in a row are scaled to share one
  * height (see PhotoGrid), so no photo is ever cropped.
@@ -28,8 +39,12 @@ function splitEvenly<T>(items: T[], max: number): T[][] {
  * - a photo left over at the end gets the full width
  *
  * `soloLandscapes`: every landscape gets its own full-width row instead.
+ * `rows`: exact rows by photo number, used as long as they still match the album.
  */
-export function buildRows(photos: Photo[], { soloLandscapes = false, perRow = 3 }: PhotoLayout = {}): Photo[][] {
+export function buildRows(photos: Photo[], { soloLandscapes = false, perRow = 3, rows: fixed }: PhotoLayout = {}): Photo[][] {
+  const exact = fixed && explicitRows(photos, fixed);
+  if (exact) return exact;
+
   const rows: Photo[][] = [];
   let i = 0;
 
