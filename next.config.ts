@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Hidden exhibition study (lib/study.ts): serve the static pages in public/ at clean URLs
+  async rewrites() {
+    return [
+      { source: "/study", destination: "/study/index.html" },
+      { source: "/studystatistics", destination: "/studystatistics/index.html" },
+    ];
+  },
   images: {
     formats: ["image/webp"],
     // 2048 = the source photos' long edge, so full-screen views on retina screens stay sharp

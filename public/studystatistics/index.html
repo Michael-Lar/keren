@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study statistics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --dim: #8a8a8a;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: var(--mono); font-size: 15px; line-height: 1.5; text-align: center; }
+  a { color: var(--fg); }
+  .dim { color: var(--dim); }
+  .gate { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
+  .gate p { max-width: 44ch; margin: 0 0 1.2em; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 1rem; font-weight: 500; margin: 0 0 8px; }
+  .live { margin-bottom: 56px; }
+
+  .item { margin-bottom: 72px; }
+  .item h2 { font-size: 1rem; font-weight: 500; margin: 0 0 12px; }
+  .item img { display: block; margin: 0 auto 20px; max-width: 100%; max-height: 70vh; width: auto; height: auto; }
+  .nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; margin-bottom: 24px; }
+  .nums div span { display: block; font-size: 1.8rem; line-height: 1.2; }
+  .nums div small { color: var(--dim); font-size: .8rem; }
+
+  .dist { max-width: 360px; margin: 0 auto; }
+  .bars { height: 96px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--fg); }
+  .bar { flex: 1; background: var(--fg); min-height: 2px; transition: height .5s ease; }
+  .labels { display: flex; gap: 10px; margin-top: 6px; }
+  .labels span { flex: 1; }
+  .cap { color: var(--dim); font-size: .8rem; margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+const API = "/api/study";
+const POLL_MS = 15000;
+const root = document.getElementById("root");
+
+function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+const params = new URLSearchParams(location.search);
+const adminKey = params.get("key") || "";
+const voter = get("study:voter") || "";
+
+function gate(html) { root.innerHTML = `<div class="gate">${html}</div>`; }
+
+async function load() {
+  const q = `?stats=1&voterId=${encodeURIComponent(voter)}${adminKey ? `&key=${encodeURIComponent(adminKey)}` : ""}`;
+  const res = await fetch(API + q, { cache: "no-store" });
+  if (res.status === 403) { const e = new Error("locked"); e.locked = true; throw e; }
+  if (!res.ok) throw new Error("failed");
+  return res.json();
+}
+
+function block(id, s) {
+  const max = Math.max(1, ...s.distribution);
+  return `
+    <section class="item">
+      <h2>Image ${id}</h2>
+      <img src="/study/images/${id}.jpg" alt="Image ${id}" loading="lazy">
+      <div class="nums">
+        <div><span>${s.pctManipulated}%</span><small>manipulated</small></div>
+        <div><span>${s.pctUnmanipulated}%</span><small>not manipulated</small></div>
+        <div><span>${s.avgConfidence.toFixed(1)}/5</span><small>average certainty</small></div>
+      </div>
+      <div class="dist">
+        <div class="bars" role="img" aria-label="Distribution of certainty ratings from 1 to 5">
+          ${s.distribution.map(v => `<div class="bar" style="height:${v ? Math.max(3, Math.round(v / max * 100)) : 0}%"></div>`).join("")}
+        </div>
+        <div class="labels">${[1, 2, 3, 4, 5].map(n => `<span>${n}</span>`).join("")}</div>
+        <div class="cap">certainty distribution</div>
+      </div>
+    </section>`;
+}
+
+function render(data) {
+  const ids = Object.keys(data).sort();
+  root.innerHTML = `<main>
+    <h1>Study Statistics</h1>
+    <div class="live dim"><div>Updating live</div><div>Consensus ≠ Confirmation</div></div>
+    ${ids.map(id => data[id].n ? block(id, data[id]) : `<section class="item"><h2>Image ${id}</h2><p class="dim">no responses yet</p></section>`).join("")}
+  </main>`;
+}
+
+async function start() {
+  try {
+    render(await load());
+  } catch (e) {
+    if (e.locked) return gate(`<p>complete the study to see the statistics.</p><p><a href="/study">go to the study</a></p>`);
+    return gate(`<p>the statistics couldn’t load. refresh to try again.</p>`);
+  }
+  setInterval(async () => {
+    try {
+      const y = window.scrollY;
+      render(await load());
+      window.scrollTo(0, y);
+    } catch (e) { /* keep what's on screen */ }
+  }, POLL_MS);
+}
+start();
+</script>
+</body>
+</html>

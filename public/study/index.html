@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --dim: #8a8a8a;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); }
+  body { font-family: var(--mono); font-size: 15px; line-height: 1.5; text-align: center; }
+  #app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center; }
+
+  .centered { margin: auto; max-width: 84ch; padding: 24px; }
+  .centered p { margin: 0 0 1.2em; }
+  .centered p.intro { font-size: 1.3rem; line-height: 1.6; margin-bottom: 1.6em; }
+  .dim { color: var(--dim); }
+  a { color: var(--fg); }
+
+  .top { flex: none; display: flex; gap: 20px; justify-content: center; align-items: baseline; padding: 14px 16px 8px; }
+  .photo { flex: 1 1 0; min-height: 0; width: 100%; padding: 0 16px; display: flex; align-items: center; justify-content: center; }
+  .fig { margin: 0; display: flex; flex-direction: column; align-items: flex-end; }
+  .fig img { display: block; visibility: hidden; }
+  .fig figcaption { margin-top: 6px; font-size: .72rem; line-height: 14px; height: 14px; }
+  .controls { flex: none; width: 100%; min-height: 140px; padding: 14px 16px 20px; }
+  .q { margin: 0 0 12px; font-size: 1rem; }
+
+  .row { display: flex; gap: 10px; justify-content: center; }
+  .row.scale { max-width: 420px; margin: 0 auto; }
+  .row.scale .opt { flex: 1; min-width: 0; padding-left: 0; padding-right: 0; }
+  .ends { display: flex; justify-content: space-between; max-width: 420px; margin: 8px auto 0; color: var(--dim); font-size: .8rem; }
+
+  .opt { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--fg); min-width: 84px; padding: 10px 20px; cursor: pointer; border-radius: 0; }
+  @media (hover: hover) { .opt:hover { background: var(--fg); color: var(--bg); } }
+  /* Freshly shown buttons can appear under a resting mouse: no hover highlight until it moves */
+  @media (hover: hover) { .controls.fresh .opt:hover { background: transparent; color: var(--fg); } }
+  .opt:active { background: var(--fg); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const API = "/api/study";
+const app = document.getElementById("app");
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+function voterId() {
+  let id = store.get("study:voter");
+  if (!id) {
+    id = crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(16) + Math.random().toString(16).slice(2));
+    store.set("study:voter", id);
+  }
+  return id;
+}
+
+async function api(method, body, query) {
+  // Give up after 20 s, so a stalled connection shows "try again" instead of hanging
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  const res = await fetch(API + (query || ""), {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+    signal: ctrl.signal
+  }).finally(() => clearTimeout(timer));
+  if (!res.ok) { const e = new Error("Request failed"); e.status = res.status; throw e; }
+  return res.json();
+}
+
+let ids = [];
+let answers = {};   // { "001": { m: true, c: 4 } }
+
+function loadAnswers() { try { answers = JSON.parse(store.get("study:answers") || "{}"); } catch (e) { answers = {}; } }
+function saveAnswers() { store.set("study:answers", JSON.stringify(answers)); }
+
+function message(html) { app.innerHTML = `<div class="centered">${html}</div>`; }
+
+function showStart() {
+  message(`
+    <p class="intro">A series of images will be presented to you. Some of the images have been digitally manipulated using generative AI via a post production editing process, while some have not. You are tasked with answering questions following each image. Answer the questions to the best of your ability.</p>
+    <button class="opt" id="go">start</button>`);
+  document.getElementById("go").onclick = () => showImage(nextIndex());
+}
+
+function showAlreadyDone() {
+  message(`
+    <p>you have already completed this study.</p>
+    <p><a href="/studystatistics">view statistics</a></p>`);
+}
+
+function nextIndex() { return ids.findIndex(id => !answers[id]); }
+
+function showImage(i) {
+  if (i === -1) return finish();
+  const id = ids[i];
+  app.innerHTML = `
+    <div class="top"><span class="dim">${i + 1}/${ids.length}</span></div>
+    <div class="photo" id="photo"><figure class="fig"><img id="pic" src="/study/images/${id}.jpg" alt="Image ${id}"><figcaption>Image ${id}</figcaption></figure></div>
+    <div class="controls" id="controls"></div>`;
+  fitImage();
+  if (ids[i + 1]) new Image().src = `/study/images/${ids[i + 1]}.jpg`;
+  askManipulated(i);
+}
+
+// Sizes the photo as large as the screen allows, leaving room for the caption under its bottom-right corner.
+function fitImage() {
+  const box = document.getElementById("photo");
+  const pic = document.getElementById("pic");
+  const cap = box.querySelector("figcaption");
+  const place = () => {
+    if (!pic.naturalWidth) return;
+    const aw = box.clientWidth - 32;
+    const ah = box.clientHeight - cap.offsetHeight - 6;
+    const s = Math.min(aw / pic.naturalWidth, ah / pic.naturalHeight);
+    pic.style.width = Math.floor(pic.naturalWidth * s) + "px";
+    pic.style.height = Math.floor(pic.naturalHeight * s) + "px";
+    pic.style.visibility = "visible";
+  };
+  pic.onload = place;
+  if (pic.complete) place();
+  window.onresize = place;
+}
+
+// Marks the controls as just shown; the hover highlight returns once the mouse moves
+function freshControls() {
+  const c = document.getElementById("controls");
+  c.classList.add("fresh");
+  c.addEventListener("mousemove", () => c.classList.remove("fresh"), { once: true });
+  return c;
+}
+
+function askManipulated(i) {
+  const c = freshControls();
+  c.innerHTML = `
+    <p class="q">Is this image digitally manipulated?</p>
+    <div class="row">
+      <button class="opt" data-v="yes">yes</button>
+      <button class="opt" data-v="no">no</button>
+    </div>`;
+  c.querySelectorAll("[data-v]").forEach(b => b.onclick = () => askCertainty(i, b.dataset.v === "yes"));
+}
+
+function askCertainty(i, manipulated) {
+  const c = freshControls();
+  c.innerHTML = `
+    <p class="q">How certain are you?</p>
+    <div class="row scale">${[1, 2, 3, 4, 5].map(n => `<button class="opt" data-c="${n}">${n}</button>`).join("")}</div>
+    <div class="ends"><span>not certain</span><span>completely certain</span></div>`;
+  let locked = false;
+  c.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+    if (locked) return;
+    locked = true;
+    answers[ids[i]] = { m: manipulated, c: Number(b.dataset.c) };
+    saveAnswers();
+    showImage(nextIndex());
+  });
+}
+
+async function finish() {
+  message(`<p class="dim">submitting…</p>`);
+  try {
+    await api("POST", {
+      voterId: voterId(),
+      answers: ids.map(id => ({ id, manipulated: answers[id].m, confidence: answers[id].c }))
+    });
+    store.set("study:done", "1");
+    location.href = "/studystatistics";
+  } catch (e) {
+    if (e.status === 409) { store.set("study:done", "1"); location.href = "/studystatistics"; return; }
+    message(`
+      <p>your answers didn’t send. check your connection and try again.</p>
+      <button class="opt" id="retry">try again</button>`);
+    document.getElementById("retry").onclick = finish;
+  }
+}
+
+(async function init() {
+  try {
+    ids = (await api("GET", null, "?meta=1")).ids;
+  } catch (e) {
+    return message(`<p>the study couldn’t load. refresh to try again.</p>`);
+  }
+  if (store.get("study:done") === "1") return showAlreadyDone();
+  loadAnswers();
+  Object.keys(answers).length ? showImage(nextIndex()) : showStart();
+})();
+</script>
+</body>
+</html>
