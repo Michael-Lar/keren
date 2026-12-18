@@ -133,8 +133,8 @@ export const siteConfig = {
           title: "Places",
           coverImage: photoAt("analog/places", 1),
           photos: album("analog/places"),
-          // Keren (Dec 17): 1, 4 and 9 big, the rest in pairs
-          layout: { solo: [1, 4, 9] },
+          // Keren (Dec 17): 1, 6 and 11 big, the rest in pairs
+          layout: { solo: [1, 6, 11] },
         },
         {
           id: "things",
