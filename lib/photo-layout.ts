@@ -28,6 +28,26 @@ function explicitRows(photos: Photo[], rows: number[][]): Photo[][] | null {
   return rows.map((row) => row.map((n) => photos[n - 1]));
 }
 
+/** Listed photo numbers on their own rows; everything else in pairs, in order. */
+function soloAndPairs(photos: Photo[], solo: number[]): Photo[][] {
+  const rows: Photo[][] = [];
+  let pending: Photo[] = [];
+  const flush = () => {
+    for (let i = 0; i < pending.length; i += 2) rows.push(pending.slice(i, i + 2));
+    pending = [];
+  };
+  photos.forEach((photo, i) => {
+    if (solo.includes(i + 1)) {
+      flush();
+      rows.push([photo]);
+    } else {
+      pending.push(photo);
+    }
+  });
+  flush();
+  return rows;
+}
+
 /**
  * Row-packing for a shoot's photo grid. Photos in a row are scaled to share one
  * height (see PhotoGrid), so no photo is ever cropped.
@@ -40,10 +60,15 @@ function explicitRows(photos: Photo[], rows: number[][]): Photo[][] | null {
  *
  * `soloLandscapes`: every landscape gets its own full-width row instead.
  * `rows`: exact rows by photo number, used as long as they still match the album.
+ * `solo`: these photo numbers get their own row; all others go in pairs.
  */
-export function buildRows(photos: Photo[], { soloLandscapes = false, perRow = 3, rows: fixed }: PhotoLayout = {}): Photo[][] {
+export function buildRows(
+  photos: Photo[],
+  { soloLandscapes = false, perRow = 3, rows: fixed, solo }: PhotoLayout = {}
+): Photo[][] {
   const exact = fixed && explicitRows(photos, fixed);
   if (exact) return exact;
+  if (solo) return soloAndPairs(photos, solo);
 
   const rows: Photo[][] = [];
   let i = 0;

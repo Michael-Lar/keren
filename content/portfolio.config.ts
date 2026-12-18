@@ -125,20 +125,24 @@ export const siteConfig = {
           title: "People",
           coverImage: photoAt("analog/people", 1),
           photos: album("analog/people"),
-          // Keren: landscapes on their own rows, squares two by two
-          layout: { soloLandscapes: true, perRow: 2 },
+          // Keren (Dec 17): first and last photo big, everything between in pairs
+          layout: { solo: [1, 20] },
         },
         {
           id: "places",
           title: "Places",
           coverImage: photoAt("analog/places", 1),
           photos: album("analog/places"),
+          // Keren (Dec 17): 1, 4 and 9 big, the rest in pairs
+          layout: { solo: [1, 4, 9] },
         },
         {
           id: "things",
           title: "Things",
           coverImage: photoAt("analog/things", 1),
           photos: album("analog/things"),
+          // Keren (Dec 17): 5 big, the rest in pairs
+          layout: { solo: [5] },
         },
         {
           id: "architecture",
@@ -224,6 +228,11 @@ export type PhotoLayout = {
    * in order; if the album changes so it no longer fits, the automatic layout is used.
    */
   rows?: number[][];
+  /**
+   * Photo numbers that get their own full-width row, e.g. [1, 4, 9]; every other
+   * photo is shown in pairs, in album order. Photo numbers past the end are ignored.
+   */
+  solo?: number[];
 };
 
 /** A gallery page: /shoot/<id>. */
